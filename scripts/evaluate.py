@@ -129,11 +129,29 @@ def main():
     if f.exists():
         d = pd.read_parquet(f)
         m["with_listed_places"] = score(d[d.year <= MAIN + 2])["tool"]
+    # how often a neighbourhood where nothing special is known crosses the limit at least once, and in both of the last two years on the same side
+    p = first3.pivot(index="group", columns="year", values="under")
+    side = np.sign(first3.pivot(index="group", columns="year", values="gap"))
+    m["limit"]["crossed_once_in_three_years"] = round(float((~p).any(axis=1).mean()), 3)
+    m["limit"]["crossed_last_two_years_same_side"] = round(float((~p[MAIN + 1] & ~p[MAIN + 2] & (side[MAIN + 1] == side[MAIN + 2])).mean()), 3)
+    at = m["example_limits"]["4"]
+    m["years_since"] = {str(k + 1): {"start_2023": at["2023"][str(MAIN + k)], "highest": max(v[str(int(s) + k)] for s, v in at.items() if int(s) + k <= 2025), "lowest": min(v[str(int(s) + k)] for s, v in at.items() if int(s) + k <= 2025)} for k in range(3)}
+    good = {"main": {k: v["mean"] for k, v in m["main"]["methods"].items()}, "less_than_region_tenth": m["main"]["against"]["region_tenth"], "limit": {k: v for k, v in m["limit"].items() if k != "by_start_and_year"}, "pride_places": m.get("pride_places", {}).get("limit"), "by_start_and_year": {s: {y: v["under"] for y, v in d.items()} for s, d in m["limit"]["by_start_and_year"].items()}}
+    (ROOT / "data/how_good.json").write_text(json.dumps(good, indent=1) + "\n")
+    # known cases for the tests: the tool must give the same gaps as the test did
+    pick, known = np.random.default_rng(3).choice(len(groups), 24, replace=False), []
+    code = w.a["first"].to_numpy()
+    for j, g in enumerate(pick):
+        s = 2015 + j % 12
+        x = test[(test.method == "tool") & (test.group == g) & (test.start == s)].sort_values("year")
+        known.append({"small_areas": code[groups[g]].tolist(), "start": s, "gaps": [round(float(v), 3) for v in x.gap]})
+    (ROOT / "tests").mkdir(exist_ok=True)
+    (ROOT / "tests/known.json").write_text(json.dumps(known) + "\n")
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results/metrics.json").write_text(json.dumps(m, indent=1) + "\n")
     show = {k: m[k] for k in ("may_compare", "listed_neighbourhoods", "councils", "main", "pride_places", "with_listed_places") if k in m}
     print(json.dumps(show, indent=1))
-    print(json.dumps({k: v for k, v in m["limit"].items() if k != "by_start_and_year"}))
+    print(json.dumps({k: v for k, v in m["limit"].items() if k != "by_start_and_year"}), "\n", m["years_since"])
     for s, d in m["by_start"].items():
         print(s, {k: v["mean"] for k, v in d["methods"].items()}, d["against"]["region_tenth"], [v["under"] for v in m["limit"]["by_start_and_year"][s].values()])
     for k, d in m["example_limits"].items():

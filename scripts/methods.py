@@ -21,7 +21,7 @@ class World:
 
     def __init__(self, raw: Path, listed_too: bool = False):
         w = raw / "work"
-        self.a = pd.read_parquet(w / "areas.parquet")
+        self.a = pd.read_parquet(w / "areas.parquet").round({"e": 0, "n": 0, "imd": 3})  # as published in data/
         monthly = np.load(w / "monthly.npy").astype(float)
         self.people = np.load(w / "people.npy").astype(float)
         q = np.arange(monthly.shape[1]) // 3

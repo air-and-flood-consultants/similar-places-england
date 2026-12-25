@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "similar-places-england"
+version = "0.1.0"
+description = "Has a neighbourhood in England moved away from places that were like it, and how big must a gap be before it says anything?"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "Air & Flood Consultants" }]
+dependencies = ["numpy>=1.26", "pandas>=2.1", "pyproj>=3.6"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2,<3"]
+build = ["requests>=2.31", "pyarrow>=15", "scipy>=1.11"]
+test = ["pytest"]
+
+[project.scripts]
+similar-places = "similar_places.cli:main"
+similar-places-mcp = "similar_places.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/similar_places"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"data" = "similar_places/data"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
