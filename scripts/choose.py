@@ -100,7 +100,13 @@ def main():
         rivals = {k: s[s["rank"] == r].iloc[0].method for k, r in {"england": 1, "council": 2, "region_tenth": 3, "same_level": 4, "no_path": 4.5, "same_path": 5, "mix": 6, "fit": 7, "both": 8}.items() if (s["rank"] == r).any()}
         print("\npicked:", pick.method, round(pick["mean"], 4), "best", round(best, 4), "\n", json.dumps(rivals, indent=1))
         print(d[d.method.isin(list(rivals.values()))].pivot_table(index="method", columns=["start"], values="mean").round(3).to_string())
-        (o.raw / "work/chosen.json").write_text(json.dumps({"picked": pick.method, "of_each_kind": rivals, "scores": s.round(4).to_dict("records")}, indent=1))
+        # everything that was tried, by the round in which it was tried first
+        first = {}
+        for k, name in enumerate(("", "_second", "_third", "_fourth"), 1):
+            for m in pd.read_csv(out / f"choose_2016{name}.csv").method.unique():
+                first.setdefault(m, k)
+        tried = {str(k): {m: round(float(x), 4) for m, x in sorted(zip(s.method, s["mean"]), key=lambda v: (v[1], v[0])) if first[m] == k} for k in range(1, 5)}
+        (Path(__file__).resolve().parents[1] / "results/choosing.json").write_text(json.dumps({"made_up": MANY, "starts": list(STARTS), "mean_gap_by_round": tried}, indent=1) + "\n")
 
 
 if __name__ == "__main__":

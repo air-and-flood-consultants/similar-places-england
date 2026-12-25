@@ -16,6 +16,7 @@ import pandas as pd
 
 from methods import World
 from score import MIX, groups_of
+from similar_places import tool
 from similar_places.model import limits
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -136,6 +137,16 @@ def main():
     m["limit"]["crossed_last_two_years_same_side"] = round(float((~p[MAIN + 1] & ~p[MAIN + 2] & (side[MAIN + 1] == side[MAIN + 2])).mean()), 3)
     at = m["example_limits"]["4"]
     m["years_since"] = {str(k + 1): {"start_2023": at["2023"][str(MAIN + k)], "highest": max(v[str(int(s) + k)] for s, v in at.items() if int(s) + k <= 2025), "lowest": min(v[str(int(s) + k)] for s, v in at.items() if int(s) + k <= 2025)} for k in range(3)}
+    v = tool.everywhere()
+    has = np.isfinite(v["limits"][:, 2])
+    third = lambda x: [round(float(q), 2) for q in np.quantile(x, [0.25, 0.5, 0.75])]  # noqa: E731
+    m["england"] = {"with_limit": int(has.sum()), "without": int((~has).sum()), "limit_quarters": {str(j + 1): third(v["limits"][has, j]) for j in range(3)}, "third_year_people": third((v["limits"][:, 2] * v["size"] / 100)[has]), "third_year_share_of_claimants": third((v["limits"][:, 2] / v["level"])[has]), "level_2026": round(float(w.claim[:, -4:].sum() / w.pop[:, -4:].sum() * 100), 2)}
+    monthly, people = np.load(raw / "work/monthly.npy").sum(0), np.load(raw / "work/people.npy").sum(0)
+    months = pd.period_range("2013-01", "2026-11", freq="M").astype(str)
+    rate = dict(zip(months, np.round(monthly / people[np.arange(len(months)) // 12] * 100, 2).tolist()))
+    after = {k: x for k, x in rate.items() if "2020-04" <= k <= "2021-12"}
+    m["england"] |= {"december_2025": rate["2025-12"], "january_2026": rate["2026-01"], "february_2020": rate["2020-02"], "highest_in_the_pandemic": max(after.values()), "highest_month": max(after, key=after.get)}
+    m["areas_in_two_neighbourhoods"] = int((pd.read_parquet(raw / "work/areas.parquet").msoas > 1).sum())
     good = {"main": {k: v["mean"] for k, v in m["main"]["methods"].items()}, "less_than_region_tenth": m["main"]["against"]["region_tenth"], "limit": {k: v for k, v in m["limit"].items() if k != "by_start_and_year"}, "pride_places": m.get("pride_places", {}).get("limit"), "by_start_and_year": {s: {y: v["under"] for y, v in d.items()} for s, d in m["limit"]["by_start_and_year"].items()}}
     (ROOT / "data/how_good.json").write_text(json.dumps(good, indent=1) + "\n")
     # known cases for the tests: the tool must give the same gaps as the test did
@@ -149,13 +160,7 @@ def main():
     (ROOT / "tests/known.json").write_text(json.dumps(known) + "\n")
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results/metrics.json").write_text(json.dumps(m, indent=1) + "\n")
-    show = {k: m[k] for k in ("may_compare", "listed_neighbourhoods", "councils", "main", "pride_places", "with_listed_places") if k in m}
-    print(json.dumps(show, indent=1))
-    print(json.dumps({k: v for k, v in m["limit"].items() if k != "by_start_and_year"}), "\n", m["years_since"])
-    for s, d in m["by_start"].items():
-        print(s, {k: v["mean"] for k, v in d["methods"].items()}, d["against"]["region_tenth"], [v["under"] for v in m["limit"]["by_start_and_year"][s].values()])
-    for k, d in m["example_limits"].items():
-        print("level", k, {s: list(v.values()) for s, v in d.items()})
+    print({k: v["mean"] for k, v in m["main"]["methods"].items()}, m["main"]["against"]["region_tenth"], "\nstayed under the limit:", m["limit"]["main"], m["limit"]["all_starts"], "\n", m["years_since"], "\n", m["england"])
 
 
 if __name__ == "__main__":

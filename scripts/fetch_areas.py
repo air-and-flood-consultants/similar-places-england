@@ -1,4 +1,4 @@
-"""Download the names, borders and look-up tables of small areas, the 2019 deprivation figures, the postcodes and the lists of places with a big scheme.
+"""Download the names and look-up tables of small areas, the 2019 deprivation figures, the postcodes and the lists of places with a big scheme.
 
     python scripts/fetch_areas.py --raw <folder>
 
@@ -8,7 +8,6 @@ Nothing here needs an account or a key.
 from __future__ import annotations
 
 import argparse
-import json
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -60,19 +59,6 @@ def rows(name: str, order: str) -> pd.DataFrame:
     return d
 
 
-def outlines(raw: Path):
-    """The simplest published outline of each small area of 2021."""
-    name = "LSOA_2021_EW_BSC_V4_RUC"
-    total = ask(name, returnCountOnly="true")["count"]
-    page = lambda off: ask(name, outFields="LSOA21CD", orderByFields="LSOA21CD", outSR=27700, f="geojson", resultOffset=off, resultRecordCount=1000)["features"]  # noqa: E731
-    with ThreadPoolExecutor(4) as ex:
-        got = [f for p in ex.map(page, range(0, total, 1000)) for f in p]
-    if len(got) != total:
-        raise SystemExit(f"{name}: {len(got):,} outlines came of {total:,}")
-    (raw / "lsoa21.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": got}))
-    print("outlines", len(got), flush=True)
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--raw", required=True, type=Path)
@@ -97,8 +83,6 @@ def main():
         r.raise_for_status()
         (raw / f"{f}.html").write_text(r.json()["details"]["body"], encoding="utf-8")
         print(f, len(r.json()["details"]["body"]), flush=True)
-    if not (raw / "lsoa21.geojson").exists():
-        outlines(raw)
 
 
 if __name__ == "__main__":

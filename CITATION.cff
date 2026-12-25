@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this tool, please cite it."
+title: "similar-places-england: the claimant count of a neighbourhood beside places that were like it, and how big a gap must be before it says anything"
+authors:
+  - name: "Air & Flood Consultants"
+version: 0.1.0
+date-released: 2026-12-25
+license: Apache-2.0
+repository-code: "https://github.com/air-and-flood-consultants/similar-places-england"
+keywords:
+  - regeneration
+  - neighbourhood
+  - evaluation
+  - synthetic control
+  - comparison areas
+  - claimant count
+  - Pride in Place
+  - open data
+  - England

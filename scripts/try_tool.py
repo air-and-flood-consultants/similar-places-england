@@ -25,6 +25,6 @@ TRIES = [
 ]
 
 if __name__ == "__main__":
-    for t in TRIES:
+    for t in [sys.argv[1:]] if len(sys.argv) > 1 else TRIES:  # any command of the tool can be given instead
         print("\n$ similar-places", " ".join(f'"{x}"' if " " in x else x for x in t), flush=True)
         print("exit", main(t), flush=True)

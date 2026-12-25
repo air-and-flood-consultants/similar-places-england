@@ -16,12 +16,15 @@ FIRST_START, LAST_YEAR = 2015, 2026
 FEWEST, MOST = 1_000, 13_000
 """People aged 16 to 64. The made-up neighbourhoods in the test were about this big."""
 PLACES, EVEN, REGION, POOR, COUNCIL = 50, 1.0, 1.0, 0.5, 0.5
-NEAR = 2_000
+NEAR, APART = 2_000, 5_000
 STRENGTH, COUNCIL_FIT = 0.01, 10.0
 LISTS = {"town_deal": "the Town Deals (from 2019)", "pride_town": "Pride in Place phase 1 (announced from 2023)", "pride_place": "Pride in Place phase 2 (announced from 2025)"}
 
 MEASURE = "People claiming Universal Credit who are required to look for work, or Jobseeker's Allowance, in 100 residents aged 16 to 64"
 NOT_PROOF = "This does not show why the area moved. A gap can come from a scheme, a new estate, a closed factory or a change at one jobcentre. It must not be read as a scheme that worked or failed."
+CREDIT_YEARS = "Universal Credit reached jobcentres at different times between 2016 and 2018, and asks more people to look for work than the benefit before it. A gap in those years and after can come from that."
+PANDEMIC_AFTER = "The count more than doubled in the pandemic, more in some places than in others. The limits for 2020 and after are wide for that reason."
+PANDEMIC_BEFORE = "The years before the start include the pandemic, when the count more than doubled."
 LAST = "The last year has the months January to November 2026 only, and uses the residents of mid-2025."
 
 
@@ -96,6 +99,8 @@ def inside(path: str | Path) -> list[int]:
         raise CannotAnswer(f"Could not read {path}: {e.strerror or e}.") from e
     except ValueError as e:
         raise CannotAnswer(f"{path} is not a GeoJSON file.") from e
+    if not isinstance(g, dict):
+        raise CannotAnswer(f"{path} is not a GeoJSON file.")
     shapes = [f.get("geometry") or {} for f in g.get("features", [])] if g.get("type") == "FeatureCollection" else [g.get("geometry") or {}] if g.get("type") == "Feature" else [g]
     rings = [r for s in shapes for p in ({"Polygon": [s.get("coordinates")], "MultiPolygon": s.get("coordinates")}.get(s.get("type")) or []) for r in p]
     if not rings:
@@ -198,6 +203,11 @@ def _years(line: np.ndarray, start: int) -> np.ndarray:
     return np.array([line[k : k + 4].mean() for k in range(0, len(line), 4)])
 
 
+def _two(x) -> float:
+    """Two decimals. Plain Python rounding, because numpy's differs on some halves and the page has to say the same."""
+    return round(float(x), 2) + 0.0  # no minus nought
+
+
 def _check_size(size: float, start: int):
     if size < FEWEST:
         raise CannotAnswer(f"Only {size:,.0f} people aged 16 to 64 lived there in {start - 1}. The test had no neighbourhoods under {FEWEST:,}, and in such small places the count jumps about. Please add a small area next to it.")
@@ -228,20 +238,20 @@ def _notes(area: Area, start: int, level: float, same_council: float) -> list[st
     else:
         out.append(f"Every neighbourhood in {area.councils[0]} is on one of the lists of schemes, so none of them is in the comparison. A change that touched the whole council, such as one at its jobcentre, stays in the gap.")
     if start <= 2018:
-        out.append("Universal Credit reached jobcentres at different times between 2016 and 2018, and asks more people to look for work than the benefit before it. A gap in those years and after can come from that.")
-    if start <= 2020:
-        out.append("The count more than doubled in the pandemic, more in some places than in others. The limits for 2020 and after are wide for that reason.")
-    else:
-        out.append("The years before the start include the pandemic, when the count more than doubled.")
+        out.append(CREDIT_YEARS)
+    out.append(PANDEMIC_AFTER if start <= 2020 else PANDEMIC_BEFORE)
     now, then = area.pop[-1], area.pop[quarters_before(start) - 1]
     if abs(now / then - 1) > 0.15:
         out.append(f"The number of residents aged 16 to 64 changed by {now / then - 1:+.0%} since {start - 1}. New homes, a hall of residence or a new estimate can move the figure for claimants in 100 residents without any change for the people who were there.")
     if len(area.councils) > 1:
         out.append(f"The area is in {len(area.councils)} councils. It is compared as part of {area.councils[0]}. The test had only neighbourhoods inside one council.")
     xy = area.rows[["e", "n"]].to_numpy(float)
-    far = np.sqrt(((xy[:, None] - xy[None]) ** 2).sum(2))
-    if len(xy) > 1 and (np.sort(far, axis=1)[:, 1] > 5000).any():
-        out.append("Some of the small areas are over 5 km from all the others. The test had only neighbourhoods in one piece.")
+    close = ((xy[:, None] - xy[None]) ** 2).sum(2) <= APART**2
+    reached = close[0]
+    for _ in xy:  # walk from the first small area to all that steps of 5 km can reach
+        reached = close[reached].any(0)
+    if not reached.all():
+        out.append("The small areas are in pieces over 5 km apart. The test had only neighbourhoods in one piece.")
     joined = small[(small.census == 2021) & small.area.isin(area.i)].area.value_counts()
     if (joined > 1).any():
         out.append(f"The census of 2021 split or redrew some small areas. {int((joined > 1).sum())} here {'is' if (joined > 1).sum() == 1 else 'are'} made of several pieces put back together, so that the border is the same in all years.")
@@ -269,7 +279,7 @@ def compare(places=None, start=2023, boundary=None) -> dict:
     years = []
     for j, year in enumerate(range(s, LAST_YEAR + 1)):
         g = own[j] - other[j]
-        years.append({"year": year, "months": 11 if year == LAST_YEAR else 12, "area": round(own[j], 2), "comparison": round(other[j], 2), "gap": round(g, 2), "limit": round(lim[j], 2), "over_the_limit": bool(round(abs(g), 2) > round(lim[j], 2)), "gap_in_claimants": int(round(g / 100 * area.pop[t + 4 * j])), "made_up_with_a_gap_as_large": int((near[:, j] >= abs(g)).sum()), "made_up": LIKE})
+        years.append({"year": year, "months": 11 if year == LAST_YEAR else 12, "area": _two(own[j]), "comparison": _two(other[j]), "gap": _two(g), "limit": _two(lim[j]), "over_the_limit": abs(_two(g)) > _two(lim[j]), "gap_in_claimants": int(round(g / 100 * area.pop[t + 4 * j])), "made_up_with_a_gap_as_large": int((near[:, j] >= abs(g)).sum()), "made_up": LIKE})
     order = np.argsort(-x, kind="stable")
     similar = [{"name": n.name[i[j]], "council": n.council[i[j]], "code": n.code[i[j]], "weight": round(float(x[j]), 3), "before": round(float(w.m_rate[i[j], t - 4 : t].mean()), 2), "last_full_year": round(float(w.m_rate[i[j], -8:-4].mean()), 2)} for j in order if x[j] >= 0.01]
     same = float(x[w.m_council[i] == area.council].sum())
@@ -302,6 +312,19 @@ def _finding(years: list[dict], s: int) -> str:
     return text
 
 
+def everywhere() -> dict:
+    """For every neighbourhood of the ONS: claimants in 100 residents, and the limit in each of the first three years for a start in 2023.
+
+    No limit (not a number) where the test had nothing like it.
+    """
+    w, m = tables.world(), tables.made_up()
+    k, cols = 2023 - FIRST_START, [m["of"].index((2023, y)) for y in (2023, 2024, 2025)]
+    level, size = w.m_rate[:, -4:].mean(1), w.m_pop[:, -1]
+    v = limits(level, size, m["level"][:, k], m["size"][:, k], m["gap"][:, cols])
+    v[(size < FEWEST) | (size > MOST) | (level > m["level"][:, -1].max())] = np.nan
+    return {"level": level, "size": size, "in_2025": w.m_rate[:, -8:-4].mean(1), "limits": v}
+
+
 def plan(places=None, boundary=None) -> dict:
     """Before a scheme starts: how far the area would have to move away from its comparison before that says anything."""
     area, m = Area(_pick(places, boundary)), tables.made_up()
@@ -317,7 +340,7 @@ def plan(places=None, boundary=None) -> dict:
     for j in range(3):
         v = {s: float(x[j]) for s, x in by.items() if len(x) > j}
         low, high = min(v, key=v.get), max(v, key=v.get)
-        out.append({"year_of_the_scheme": j + 1, "limit": round(v[2023], 2), "claimants": int(round(v[2023] / 100 * size)), "share_of_claimants_now": round(v[2023] / level, 2), "lowest": round(v[low], 2), "lowest_start": low, "highest": round(v[high], 2), "highest_start": high})
+        out.append({"year_of_the_scheme": j + 1, "limit": _two(v[2023]), "claimants": int(round(v[2023] / 100 * size)), "share_of_claimants_now": _two(v[2023] / level), "lowest": _two(v[low]), "lowest_start": low, "highest": _two(v[high]), "highest_start": high})
     y, high = out[-1], area.rows.listed.any() or level > tables.how_good()["limit"]["thirds"]["level"][1]
     g = tables.how_good()
     return {
