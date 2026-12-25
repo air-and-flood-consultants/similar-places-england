@@ -167,6 +167,7 @@ def test_every_neighbourhood_gets_a_plan_or_a_reason():
     n = tables.neighbourhoods()
     none = np.flatnonzero(np.isnan(v["limits"][:, 2]))
     assert len(none) == 40
+    assert v["size"].min() >= tool.FEWEST  # the map says that grey is too large or too many claimants, not too small
     for i in none[:8]:
         with pytest.raises(tool.CannotAnswer):
             tool.plan(n.code[i])
