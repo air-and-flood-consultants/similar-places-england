@@ -1,0 +1,144 @@
+"""Turn the gaps of the made-up neighbourhoods into scores: results/metrics.json.
+
+    python scripts/evaluate.py --raw <folder>
+
+Run scripts/score.py first. The settings were chosen on half of the councils (scripts/choose.py). Every score here is of the other half.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from methods import World
+from score import MIX, groups_of
+from similar_places.model import limits
+
+ROOT = Path(__file__).resolve().parents[1]
+MAIN = 2023
+STARTS = range(2015, 2027)
+LAST = 2026
+DRAWS = 2000
+NAMES = ["tool", "fit", "mix", "no_path", "path_only", "region_tenth", "council", "england"]
+
+
+def load(raw: Path, which: str, starts=STARTS) -> pd.DataFrame:
+    return pd.concat([pd.read_parquet(raw / f"work/gaps_{which}_{s}.parquet") for s in starts], ignore_index=True)
+
+
+def score(d: pd.DataFrame) -> dict:
+    g = d.assign(size_of=d.gap.abs()).groupby("method", observed=True).size_of
+    return {m: {"mean": round(float(x.mean()), 3), "middle": round(float(x.median()), 3), "nine_in_ten": round(float(x.quantile(0.9)), 3)} for m, x in g if len(x)}
+
+
+def drawn(d: pd.DataFrame, r) -> np.ndarray:
+    """The mean gap of each method (columns) when the councils are drawn again (rows)."""
+    t = d.assign(x=d.gap.abs()).pivot_table(index="council", columns="method", values="x", aggfunc=["sum", "count"], observed=True)
+    s, c = t["sum"][NAMES].to_numpy(), t["count"][NAMES].to_numpy()
+    i = r.integers(0, len(s), (DRAWS, len(s)))
+    return s[i].sum(1) / c[i].sum(1)
+
+
+def against(d: pd.DataFrame, r) -> dict:
+    """How much smaller the tool's mean gap is than each rival's, in per cent, with a 95% range."""
+    now, b = score(d), drawn(d, r)
+    out = {}
+    for j, m in enumerate(NAMES[1:], 1):
+        lo, hi = np.quantile(100 * (1 - b[:, 0] / b[:, j]), [0.025, 0.975])
+        out[m] = {"smaller_by": round(100 * (1 - now["tool"]["mean"] / now[m]["mean"]), 1), "range": [round(float(lo), 1), round(float(hi), 1)]}
+    return out
+
+
+def with_limits(d: pd.DataFrame, base: pd.DataFrame, method: str = "tool") -> pd.DataFrame:
+    """The gap that nine in ten like neighbourhoods stayed under, beside each gap."""
+    out = []
+    for s, x in d[d.method == method].groupby("start"):
+        b = base[(base.method == method) & (base.start == s)]
+        gaps = b.pivot(index="group", columns="year", values="gap")
+        who = b.drop_duplicates("group").set_index("group").loc[gaps.index]
+        one = x.drop_duplicates("group").set_index("group")
+        lim = pd.DataFrame(limits(one["level"].to_numpy(), one["size"].to_numpy(), who["level"].to_numpy(), who["size"].to_numpy(), gaps.to_numpy()), index=one.index, columns=gaps.columns)
+        out.append(x.assign(limit=lim.stack().reindex(pd.MultiIndex.from_arrays([x.group, x.year])).to_numpy()))
+    d = pd.concat(out)
+    return d.assign(under=d.gap.abs() <= d.limit)
+
+
+def share(d: pd.DataFrame, r) -> dict:
+    t = d.groupby("council").under.agg(["sum", "count"]).to_numpy()
+    i = r.integers(0, len(t), (DRAWS, len(t)))
+    b = t[i].sum(1)
+    lo, hi = np.quantile(b[:, 0] / b[:, 1], [0.025, 0.975])
+    return {"under": round(float(d.under.mean()), 3), "range": [round(float(lo), 3), round(float(hi), 3)], "middle_limit": round(float(d.limit.median()), 2)}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--raw", required=True, type=Path)
+    raw = ap.parse_args().raw
+    r = np.random.default_rng(5)
+    base, test = load(raw, "choose"), load(raw, "test")
+    w = World(raw)
+    groups = groups_of(w, "test")
+    kind = w.a.kind.str.startswith("Urban").to_numpy()
+    region = w.a.region.to_numpy()
+    g_kind = np.array(["London" if region[g[0]] == "London" else "other towns and cities" if kind[g].mean() > 0.5 else "rural places" for g in groups])
+    test["kind"] = g_kind[test.group]
+    three = test[(test.start == MAIN) & (test.year <= MAIN + 2)]
+    m = {
+        "months": ["2013-01", "2026-11"], "areas": len(w.a), "neighbourhoods": len(w.code), "may_compare": int(w.may.sum()), "listed_neighbourhoods": int((~w.may).sum()),
+        "councils": {"choose": int(w.split().sum()), "test": int((~w.split()).sum())}, "made_up": {"choose": int(base.group.nunique()), "test": int(test.group.nunique())},
+        "settings": dict(zip(("places", "even", "region", "deprivation", "council"), MIX)),
+        "main": {"start": MAIN, "years": [MAIN, MAIN + 2], "methods": score(three), "against": against(three, r), "by_year": {str(y): score(d)["tool"] | {"region_tenth_nine": score(d)["region_tenth"]["nine_in_ten"]} for y, d in three.groupby("year")},
+                 "by_kind": {k: score(d) | {"neighbourhoods": int(d.group.nunique()), "against": against(d, r)["region_tenth"]} for k, d in three.groupby("kind")}},
+        "by_start": {str(s): {"methods": score(d := test[(test.start == s) & (test.year <= s + 2)]), "against": {k: v for k, v in against(d, r).items() if k in ("fit", "no_path", "region_tenth", "council")}} for s in STARTS},
+    }
+    lim = with_limits(test, base)
+    rt = with_limits(test[(test.start == MAIN) & (test.method == "region_tenth")], base, "region_tenth")
+    first3 = lim[(lim.start == MAIN) & (lim.year <= MAIN + 2)]
+    half = first3.drop_duplicates("group")
+    thirds = {k: np.quantile(half[k], [1 / 3, 2 / 3]) for k in ("level", "size")}
+    m["limit"] = {
+        "main": share(first3, r), "all_starts": share(lim, r),
+        "main_region_tenth": share(rt[rt.year <= MAIN + 2], r),
+        "by_kind": {k: share(d, r) for k, d in first3.groupby("kind")},
+        "by_level": {n: share(d, r) for n, d in zip(("low", "middle", "high"), [first3[first3.level <= thirds["level"][0]], first3[(first3.level > thirds["level"][0]) & (first3.level <= thirds["level"][1])], first3[first3.level > thirds["level"][1]]])},
+        "by_size": {n: share(d, r) for n, d in zip(("small", "middle", "large"), [first3[first3["size"] <= thirds["size"][0]], first3[(first3["size"] > thirds["size"][0]) & (first3["size"] <= thirds["size"][1])], first3[first3["size"] > thirds["size"][1]]])},
+        "thirds": {k: [round(float(x), 1) for x in v] for k, v in thirds.items()},
+        "by_start_and_year": {str(s): {str(y): share(x, r) for y, x in d.groupby("year")} for s, d in lim.groupby("start")},
+    }
+    # one place, every start and year: what the limit is for a neighbourhood of 5,000 people of working age
+    m["example_limits"] = {}
+    for level in (2, 4, 8):
+        m["example_limits"][str(level)] = {}
+        for s in STARTS:
+            b = base[(base.method == "tool") & (base.start == s)]
+            gaps = b.pivot(index="group", columns="year", values="gap")
+            who = b.drop_duplicates("group").set_index("group").loc[gaps.index]
+            v = limits(np.array([level]), np.array([5000]), who["level"].to_numpy(), who["size"].to_numpy(), gaps.to_numpy())[0]
+            m["example_limits"][str(level)][str(s)] = {str(y): round(float(x), 2) for y, x in zip(gaps.columns, v)}
+    if (raw / f"work/gaps_listed_{MAIN}.parquet").exists():
+        d = pd.read_parquet(raw / f"work/gaps_listed_{MAIN}.parquet")
+        d = d[d.year <= MAIN + 2]
+        x = with_limits(d, base)
+        m["pride_places"] = {"neighbourhoods": int(d.group.nunique()), "start": MAIN, "methods": score(d), "against": against(d, r), "limit": share(x, r), "mean_gap": round(float(x.gap.mean()), 3), "level": round(float(x.drop_duplicates("group").level.median()), 1)}
+    f = raw / f"work/gaps_test_listed_too_{MAIN}.parquet"
+    if f.exists():
+        d = pd.read_parquet(f)
+        m["with_listed_places"] = score(d[d.year <= MAIN + 2])["tool"]
+    (ROOT / "results").mkdir(exist_ok=True)
+    (ROOT / "results/metrics.json").write_text(json.dumps(m, indent=1) + "\n")
+    show = {k: m[k] for k in ("may_compare", "listed_neighbourhoods", "councils", "main", "pride_places", "with_listed_places") if k in m}
+    print(json.dumps(show, indent=1))
+    print(json.dumps({k: v for k, v in m["limit"].items() if k != "by_start_and_year"}))
+    for s, d in m["by_start"].items():
+        print(s, {k: v["mean"] for k, v in d["methods"].items()}, d["against"]["region_tenth"], [v["under"] for v in m["limit"]["by_start_and_year"][s].values()])
+    for k, d in m["example_limits"].items():
+        print("level", k, {s: list(v.values()) for s, v in d.items()})
+
+
+if __name__ == "__main__":
+    main()

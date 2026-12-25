@@ -1,0 +1,29 @@
+{
+ "0": {
+  "tool": 0.2829,
+  "fit": 0.2885,
+  "region_tenth": 0.3446,
+  "council": 0.3149,
+  "weight_in_same_council": 0.561,
+  "weight_in_same_region": 0.978,
+  "places_with_1_percent": 20.9
+ },
+ "2000": {
+  "tool": 0.2884,
+  "fit": 0.2885,
+  "region_tenth": 0.3446,
+  "council": 0.3149,
+  "weight_in_same_council": 0.526,
+  "weight_in_same_region": 0.975,
+  "places_with_1_percent": 21.1
+ },
+ "5000": {
+  "tool": 0.2945,
+  "fit": 0.2885,
+  "region_tenth": 0.3446,
+  "council": 0.3149,
+  "weight_in_same_council": 0.393,
+  "weight_in_same_region": 0.969,
+  "places_with_1_percent": 22.7
+ }
+}

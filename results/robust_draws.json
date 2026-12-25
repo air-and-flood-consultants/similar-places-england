@@ -1,0 +1,132 @@
+{
+ "draws": {
+  "1": {
+   "tool": 0.2841,
+   "fit": 0.2902,
+   "region_tenth": 0.3174,
+   "council": 0.3041
+  },
+  "2": {
+   "tool": 0.2654,
+   "fit": 0.264,
+   "region_tenth": 0.3225,
+   "council": 0.2847
+  },
+  "3": {
+   "tool": 0.2653,
+   "fit": 0.2771,
+   "region_tenth": 0.314,
+   "council": 0.2958
+  },
+  "4": {
+   "tool": 0.258,
+   "fit": 0.2569,
+   "region_tenth": 0.3054,
+   "council": 0.2746
+  },
+  "5": {
+   "tool": 0.2934,
+   "fit": 0.2973,
+   "region_tenth": 0.3536,
+   "council": 0.3164
+  },
+  "6": {
+   "tool": 0.2748,
+   "fit": 0.2776,
+   "region_tenth": 0.3363,
+   "council": 0.3031
+  },
+  "7": {
+   "tool": 0.2891,
+   "fit": 0.2919,
+   "region_tenth": 0.3368,
+   "council": 0.3064
+  },
+  "8": {
+   "tool": 0.2925,
+   "fit": 0.2933,
+   "region_tenth": 0.3395,
+   "council": 0.3129
+  },
+  "9": {
+   "tool": 0.2504,
+   "fit": 0.2509,
+   "region_tenth": 0.289,
+   "council": 0.267
+  },
+  "10": {
+   "tool": 0.2596,
+   "fit": 0.2638,
+   "region_tenth": 0.3078,
+   "council": 0.278
+  },
+  "11": {
+   "tool": 0.2584,
+   "fit": 0.2572,
+   "region_tenth": 0.3094,
+   "council": 0.2772
+  },
+  "12": {
+   "tool": 0.283,
+   "fit": 0.2839,
+   "region_tenth": 0.3317,
+   "council": 0.3046
+  },
+  "13": {
+   "tool": 0.2841,
+   "fit": 0.2838,
+   "region_tenth": 0.3355,
+   "council": 0.3073
+  },
+  "14": {
+   "tool": 0.2717,
+   "fit": 0.2742,
+   "region_tenth": 0.322,
+   "council": 0.2948
+  },
+  "15": {
+   "tool": 0.2558,
+   "fit": 0.2597,
+   "region_tenth": 0.318,
+   "council": 0.2894
+  },
+  "16": {
+   "tool": 0.2655,
+   "fit": 0.2649,
+   "region_tenth": 0.3028,
+   "council": 0.2787
+  },
+  "17": {
+   "tool": 0.274,
+   "fit": 0.2726,
+   "region_tenth": 0.3302,
+   "council": 0.2896
+  },
+  "18": {
+   "tool": 0.272,
+   "fit": 0.2708,
+   "region_tenth": 0.3213,
+   "council": 0.2897
+  },
+  "19": {
+   "tool": 0.2691,
+   "fit": 0.2652,
+   "region_tenth": 0.3192,
+   "council": 0.2919
+  },
+  "20": {
+   "tool": 0.2581,
+   "fit": 0.2575,
+   "region_tenth": 0.2923,
+   "council": 0.2637
+  }
+ },
+ "smaller_than_region_tenth": [
+  10.5,
+  19.6
+ ],
+ "smaller_than_fit": [
+  -1.5,
+  4.3
+ ]
+}
