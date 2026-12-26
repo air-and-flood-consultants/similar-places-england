@@ -1,29 +1,30 @@
 {
  "0": {
-  "tool": 0.2829,
-  "fit": 0.2885,
+  "tool": 0.2897,
+  "fit": 0.3046,
   "region_tenth": 0.3446,
   "council": 0.3149,
-  "weight_in_same_council": 0.561,
-  "weight_in_same_region": 0.978,
-  "places_with_1_percent": 20.9
+  "weight_in_same_council": 0.728,
+  "weight_in_same_region": 0.98,
+  "places_with_1_percent": 20.6
  },
  "2000": {
-  "tool": 0.2884,
-  "fit": 0.2885,
+  "tool": 0.299,
+  "fit": 0.3104,
   "region_tenth": 0.3446,
   "council": 0.3149,
-  "weight_in_same_council": 0.526,
-  "weight_in_same_region": 0.975,
-  "places_with_1_percent": 21.1
+  "weight_in_same_council": 0.696,
+  "weight_in_same_region": 0.976,
+  "places_with_1_percent": 20.7,
+  "tool_with_the_first_council_setting": 0.3002
  },
  "5000": {
-  "tool": 0.2945,
-  "fit": 0.2885,
+  "tool": 0.3217,
+  "fit": 0.3275,
   "region_tenth": 0.3446,
   "council": 0.3149,
-  "weight_in_same_council": 0.393,
+  "weight_in_same_council": 0.544,
   "weight_in_same_region": 0.969,
-  "places_with_1_percent": 22.7
+  "places_with_1_percent": 23.0
  }
 }

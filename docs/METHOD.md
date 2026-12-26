@@ -28,7 +28,7 @@ The sums can put the line below nought where few people claim. No count can be t
 
 We drew 3,000 made-up neighbourhoods in 148 councils: a random small area, and the nearest ones in the same council until there were between 1,000 and 12,000 people aged 16 to 64. No listed places are in them. For every start year from 2015 to 2026 each one was treated like a real area, and its gap was kept for every year after the start.
 
-For an area of yours the tool takes the 300 with the nearest level and size (both on a log scale) in the year before S. The limit for a year is the gap that nine in ten of them stayed under, up or down.
+For an area of yours the tool takes the 300 with the nearest level and size (both on a log scale) in the year before S. The limit for a year is the gap that nine in ten of them stayed under, up or down. Some of them can share ground with your area, so a real change there can be in its own limit. That is a small part: 2 of the 3,000 share ground with the middle neighbourhood of those councils, and 13 at most.
 
 ## How the settings were chosen
 
@@ -49,27 +49,32 @@ The planned idea, matching on the past path alone, lost to the simple method in 
 
 3,000 made-up neighbourhoods in the 148 other councils. Main test: S = 2023, years 2023 to 2025.
 
-- Mean gap of the tool 0.288, middle 0.194, nine in ten under 0.635. Region and tenth: 0.345, 0.229 and 0.748.
-- The tool's mean gap is 16.5% smaller than that of region and tenth (95% range 13.2% to 19.2%, by drawing the councils again 2,000 times), 8.6% smaller than that of the rest of the council (5.9% to 10.8%), 15.3% smaller than with the same council and deprivation and nothing about the path (13.0% to 17.4%).
-- **Against the straight-line fit alone it is 0.0% smaller (-2.9% to 3.2%).** The fit has the same facts. So the named places add no accuracy. Over the twelve start years the tool was between 3.5% worse and 2.7% better. It was worse beyond the scatter for 2025 (2.7%, range 0.8% to 3.9%) and 2026 (3.5%, range 1.9% to 4.8%), and better beyond it for 2016 only.
-- London: 0.337 against 0.408 for region and tenth. Other towns and cities: 0.295 against 0.355. Rural places: 0.205 against 0.226.
-- With 20 other divisions of the councils and other made-up neighbourhoods the gain over region and tenth was 10.5% to 19.6%, and over the fit -1.5% to 4.3%. These divisions mix councils that we chose on with others, so they show the scatter and are not a new test.
-- With no distance to neighbours the mean gap is 0.283, with 5 km instead of 2 km 0.294. If listed places are let in, it is 0.291.
-- On average 53% of the weight is in the same council and 98% in the same region, and 21 places have a weight of 1% or more.
+**These councils had been scored once before, with the fault.** So this is not a first look at them. No setting was changed because of a test score. The first version had 0.288 for the tool and 0.288 for the fit alone. With the repair they have 0.299 and 0.310. With the repair and the first setting for the council, the tool has 0.300.
 
-**The limit.** Built to hold 90%, it held 88.1% (95% range 85.9% to 89.9%). Over all start years and years it held 88.3%.
+- Mean gap of the tool 0.299, middle 0.203, nine in ten under 0.654. Region and tenth: 0.345, 0.229 and 0.748.
+- The tool's mean gap is 13.3% smaller than that of region and tenth (95% range 9.9% to 16.3%, by drawing the councils again 2,000 times), 5.1% smaller than that of the rest of the council (2.3% to 7.4%), 12.1% smaller than with the same council and deprivation and nothing about the path (9.4% to 14.5%).
+- **Against the straight-line fit alone it is 3.5% smaller (0.7% to 6.9%).** The fit has the same facts and names no places. Over the twelve start years the tool was between 0.5% worse and 8.3% better. It was better beyond the scatter for every start but 2026.
+- **Against the rest of the council** it was worse beyond the scatter for a start in 2015 (2.3%, range 0.2% to 5.0%), and level with it for 2016. For every later start it was better beyond the scatter.
+- London: 0.346 against 0.408 for region and tenth. Other towns and cities: 0.307 against 0.355. Rural places: 0.212 against 0.226. In rural places a plain mix of places with the same past path had 0.209, a little better than the tool.
+- With 20 other divisions of the councils and other made-up neighbourhoods the gain over region and tenth was 6.4% to 16.3%, over the rest of the council -1.0% to 7.8%, and over the fit 2.0% to 6.8%. These divisions mix councils that we chose on with others, so they show the scatter and are not a new test.
+- With no distance to neighbours the mean gap is 0.290, with 5 km instead of 2 km 0.322. So a good part of the accuracy comes from places near by. With 5 km the tool is no better than the rest of the council with no distance rule (0.315). If listed places are let in, it is 0.301.
+- On average 70% of the weight is in the same council and 98% in the same region, and 21 places have a weight of 1% or more.
+- **A change in a whole council.** We added 1 point to every place of a council after S, for 1,000 of the test neighbourhoods. In the middle case 0.01 points were left in the gap, and in eight of ten between 0.00 and 0.03. Where no other place of the council can be used, all of it is left.
+- In 10 of 36,000 comparisons (all start years) the line was below nought for a year or more. They count in the scores. The tool gives no answer there.
+
+**The limit.** Built to hold 90%, it held 88.3% (95% range 86.4% to 90.1%). Over all start years and years it held 88.2%.
 
 | Made-up neighbourhoods | Stayed under | 95% range |
 |---|---|---|
-| London | 87.8% | 84.4% to 90.7% |
-| Other towns and cities | 87.6% | 84.8% to 90.2% |
-| Rural places | 90.3% | 88.1% to 92.4% |
-| The third with the fewest claimants | 91.0% | 89.4% to 92.6% |
-| The middle third | 88.2% | 86.5% to 90.0% |
-| The third with the most claimants | 85.0% | 80.9% to 89.3% |
-| 186 real Pride in Place neighbourhoods, before the money | 82.6% | 78.5% to 86.5% |
+| London | 88.0% | 84.3% to 91.4% |
+| Other towns and cities | 87.8% | 85.2% to 90.2% |
+| Rural places | 90.9% | 88.8% to 93.0% |
+| The third with the fewest claimants | 91.3% | 89.5% to 92.8% |
+| The middle third | 88.5% | 86.7% to 90.3% |
+| The third with the most claimants | 85.3% | 81.8% to 89.1% |
+| 186 real Pride in Place neighbourhoods, before the money | 83.5% | 79.4% to 87.4% |
 
-The Pride in Place neighbourhoods were chosen for deprivation, and their middle rate before 2023 was 6.8 in 100. The tool's mean gap there was 0.451, against 0.572 for region and tenth and 0.448 for the fit. We did not widen the limit after we saw this. The tool gives the figure in every answer for such places instead.
+The Pride in Place neighbourhoods were chosen for deprivation, and their middle rate before 2023 was 6.8 in 100. The tool's mean gap there was 0.457, against 0.572 for region and tenth and 0.461 for the fit. We did not widen the limit after we saw this. The tool gives the figure in every answer for such places instead.
 
 24% of the made-up neighbourhoods in the test went over the limit in at least one of the three years. 7% did so in both 2024 and 2025 on the same side.
 

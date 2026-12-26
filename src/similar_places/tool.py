@@ -242,7 +242,7 @@ def _notes(area: Area, start: int, level: float, same_council: float) -> list[st
         out.append(f"The limit was built so that 90% of neighbourhoods stay under it. In the test {main:.0%} did.")
     out.append(f"With three years to look at, {g['limit']['crossed_once_in_three_years']:.0%} of made-up neighbourhoods went over the limit at least once, and {g['limit']['crossed_last_two_years_same_side']:.0%} did so in both of the last two years on the same side. One year over the limit says little.")
     if (~_out(area) & (w.m_council == area.council)).any():
-        out.append(f"By weight, {same_council:.0%} of the places in the comparison are in the same council, at least 2 km away, and the straight-line fit takes the council into account too. So a change that touched the whole council is partly taken out of the gap.")
+        out.append(f"By weight, {same_council:.0%} of the places in the comparison are in the same council, at least 2 km away, and the straight-line fit takes the council into account too. In the test, almost all of a change that touched a whole council was usually taken out of the gap. So the gap shows how this area moved beside its council and places like it, and not what happened to the council as a whole.")
     else:
         out.append(f"No other neighbourhood in {area.councils[0]} could be used: each one is on a list of schemes, shares ground with this area or is within 2 km of it. So nothing in the comparison comes from the same council, and a change that touched the whole council, such as one at its jobcentre, stays in the gap.")
     if start <= 2018:

@@ -1,0 +1,11 @@
+{
+ "areas": 1000,
+ "left_in_the_gap": {
+  "middle": 0.01,
+  "tenths": [
+   0.0,
+   0.03
+  ],
+  "most": 1.0
+ }
+}

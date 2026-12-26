@@ -20,8 +20,8 @@ Choose a neighbourhood in England, or put one together from small census areas, 
 
 All figures are points: claimants in 100 residents aged 16 to 64. In 2026 England has 3.96.
 
-- **A scheme has to move the claimant count a long way before it shows.** In the middle neighbourhood of England the gap has to be over 0.57 points in the third year, for a start in 2023. That is about 29 people, or 19% of its claimants. Only then is it larger than the gap that nine in ten made-up neighbourhoods had with no known scheme.
-- **The years matter more than the place.** For a place with 4 claimants in 100 and 5,000 residents aged 16 to 64, the limit in the third year is 0.73 for a start in 2023. Over the start years 2015 to 2023 it runs from 0.48 to 1.45. The widest is a start in 2019, just before the pandemic.
+- **A scheme has to move the claimant count a long way before it shows.** In the middle neighbourhood of England the gap has to be over 0.57 points in the third year, for a start in 2023. That is about 30 people, or 19% of its claimants. Only then is it larger than the gap that nine in ten made-up neighbourhoods had with no known scheme.
+- **Both the place and the start year matter a lot.** For a start in 2023, the limit in the third year is between 0.41 and 1.05 points in eight of ten neighbourhoods. For a place with 4 claimants in 100 and 5,000 residents aged 16 to 64 it is 0.74. For the same place it runs from 0.48 to 1.55 over the start years 2015 to 2023. The widest is a start in 2019, just before the pandemic. Without the starts of 2018 to 2020, which run into it, the range is 0.48 to 0.83.
 - **One year over the limit says little.** 24% of made-up neighbourhoods went over it at least once in three years. Only 7% did so in both of the last two years on the same side.
 - **Matching places on their past path alone did not work.** We expected it to. On the councils we used for choosing, it did worse than a plain average of areas in the same region and deprivation tenth (0.387 against 0.356). It got better once the places also had to be near, about as deprived, and put right by a straight-line fit.
 
@@ -35,26 +35,27 @@ We drew 3,000 made-up neighbourhoods in 148 councils held back from every choice
 | Places with the same past path, nothing else | 0.350 | 0.764 |
 | Average of the same region and deprivation tenth | 0.345 | 0.748 |
 | Same council and as deprived, nothing about the past path | 0.340 | 0.739 |
-| The places most like it, not put right by the fit | 0.319 | 0.691 |
+| The places most like it, not put right by the fit | 0.315 | 0.688 |
 | Rest of the council | 0.315 | 0.695 |
-| **Straight-line fit that names no places** | **0.288** | **0.636** |
-| **This tool** | **0.288** | **0.635** |
+| Straight-line fit that names no places | 0.310 | 0.671 |
+| **This tool** | **0.299** | **0.654** |
 
-- **A straight-line fit that names no places does as well as this tool.** It uses the same facts: the past path, region, council and deprivation. The named places add nothing to the score, and for starts in 2025 and 2026 the fit alone was a little better (0.225 against 0.231, and 0.173 against 0.179). The tool keeps them because an officer can look at them and say whether they are a fair match.
-- **The mean gap is 16.5% smaller than with the same region and deprivation tenth** (95% range 13.2% to 19.2%). It was smaller for every start year from 2015 to 2026, and with 20 other draws of councils and neighbourhoods it was 10.5% to 19.6% smaller.
-- **The rest of the council is a good simple method in calm years.** The tool's mean gap is 8.6% smaller. For starts in 2015 to 2017 the two are close.
-- **The limit is a little too low.** It was built so that 90% of neighbourhoods stay under it. In the test 88.1% did (95% range 85.9% to 89.9%). In the third with the most claimants it was 85.0%.
-- **In real Pride in Place neighbourhoods it held less often.** We took the 186 of phase 2 as if a scheme had begun in 2023, before any of that money came. 82.6% stayed under the limit. So in such places do not lean on a gap that is only just over. The tool says so in every answer there.
+- **The mean gap is 13.3% smaller than with the same region and deprivation tenth** (95% range 9.9% to 16.3%). It was smaller for every start year from 2015 to 2026, and with 20 other draws of councils and neighbourhoods it was 6.4% to 16.3% smaller.
+- **The rest of the council is a good simple method in calm years.** The tool's mean gap is only 5.1% smaller (95% range 2.3% to 7.4%). In 20 other draws it was between 1.0% larger and 7.8% smaller. For starts in 2015 to 2017 the two are close, and in 2015 the council was a little better (0.173 against 0.177).
+- **Naming places helps a little.** A straight-line fit on the same facts, with no named places, is a simpler rival. The tool's mean gap is 3.5% smaller (95% range 0.7% to 6.9%). For a start in 2026 the two were level (0.184 against 0.183). An officer can also look at the named places and say whether they are a fair match.
+- **The limit is a little too low.** It was built so that 90% of neighbourhoods stay under it. In the test 88.3% did (95% range 86.4% to 90.1%). In the third with the most claimants it was 85.3%.
+- **In real Pride in Place neighbourhoods it held less often.** We took the 186 of phase 2 as if a scheme had begun in 2023, before any of that money came. 83.5% stayed under the limit. So in such places do not lean on a gap that is only just over. The tool says so in every answer there.
+- **These are the scores after a repair.** In our first version an area's own later counts slipped into its comparison, which hid part of a real change and made the test look better (0.288). A review before publication found it. [METHOD](docs/METHOD.md) says what we changed.
 
 The same test for other start years, mean gap in the first three years:
 
 | Start year | This tool | Same region and tenth | Rest of the council | Straight-line fit |
 |---|---|---|---|---|
-| 2016, as Universal Credit spreads | 0.183 | 0.249 | 0.193 | 0.188 |
-| 2018, runs into the pandemic | 0.269 | 0.358 | 0.414 | 0.271 |
-| 2020, the pandemic | 0.387 | 0.530 | 0.637 | 0.392 |
-| 2022, after it | 0.264 | 0.410 | 0.300 | 0.264 |
-| 2023, the main test | 0.288 | 0.345 | 0.315 | 0.288 |
+| 2016, as Universal Credit spreads | 0.188 | 0.249 | 0.193 | 0.205 |
+| 2018, runs into the pandemic | 0.276 | 0.358 | 0.414 | 0.293 |
+| 2020, the pandemic | 0.404 | 0.530 | 0.637 | 0.428 |
+| 2022, after it | 0.273 | 0.410 | 0.300 | 0.282 |
+| 2023, the main test | 0.299 | 0.345 | 0.315 | 0.310 |
 
 ## Use it
 
@@ -82,9 +83,9 @@ places\Scripts\similar-places compare "Hebden Bridge, Calderdale" --start 2023
 
 ```text
   Year             this area  comparison     gap   limit  over it?  people   made-up places with a gap as large
-  2023                  2.20        2.60   -0.39    0.28       yes     -22   12 of 300
-  2024                  2.40        2.98   -0.58    0.43       yes     -32   6 of 300
-  2025                  2.50        2.77   -0.27    0.49        no     -15   103 of 300
+  2023                  2.20        2.59   -0.39    0.28       yes     -21   10 of 300
+  2024                  2.40        2.87   -0.47    0.44       yes     -26   23 of 300
+  2025                  2.50        2.74   -0.24    0.49        no     -13   124 of 300
 ```
 
 Two years over the limit, and then not. That is why one good year should not go in a headline. Gaps are worked out before rounding.
@@ -141,7 +142,8 @@ If you know of another open tool, please open an issue and we will link to it.
 - **It measures one thing.** The claimant count is people on Universal Credit who are required to look for work, or on Jobseeker's Allowance. Many schemes are about other things. Pride in a place, health, crime, shops and house prices are not in it.
 - **A gap under the limit does not show that nothing changed.** It shows that this count cannot tell.
 - **The count changed its meaning.** Universal Credit asks more people to look for work than the benefit before it, and reached jobcentres at different times between 2016 and 2018. In the pandemic the count more than doubled. Both can make a gap.
-- **About half of the comparison is in the same council** (53% by weight on average, at least 2 km away). A change that touched the whole council is partly taken out of the gap. Where every neighbourhood of a council is on a list of schemes, none of them is used, and the tool says so.
+- **It does not show what happened to a council as a whole.** Most of the comparison is in the same council (70% by weight on average, at least 2 km away). When we added 1 point to every place of a council, only 0.01 points of it was left in the gap in the middle case. So a scheme or a jobcentre change that reached the whole council will not show. Where no other neighbourhood of the council can be used, such a change stays in the gap, and the tool says so.
+- **No answer where the comparison falls below nought.** That happens in a few places with very few claimants: 10 of 36,000 comparisons in the test.
 - **Schemes we do not know of.** Neighbourhoods touched by the Town Deals or either phase of Pride in Place are never used for comparison: 1,267 of 6,856. Many other schemes have no open list with borders. Big Local is one, so some of its areas can be in a comparison.
 - **Small places jump about.** The tool answers for 1,000 to 13,000 residents aged 16 to 64, as in the test. It says no outside that, and where there are more or fewer claimants than any made-up neighbourhood had.
 - **Tested on neighbourhoods in one piece inside one council.** For others it answers with a warning.
@@ -151,7 +153,7 @@ If you know of another open tool, please open an issue and we will link to it.
 
 ## Rebuild it
 
-`data/` holds the small tables the tool needs. To build them again, download this repo, open a terminal in its folder and give `<folder>` as a full path outside it. About 310 MB is downloaded. Allow an hour, most of it waiting for Nomis.
+`data/` holds the small tables the tool needs. To build them again, download this repo, open a terminal in its folder and give `<folder>` as a full path outside it. About 310 MB is downloaded. Allow an hour or more, most of it waiting for Nomis.
 
 ```bash
 python -m pip install -e ".[build,mcp,test]"

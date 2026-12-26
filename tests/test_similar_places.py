@@ -86,7 +86,7 @@ def test_a_change_in_the_whole_council_stays_in_the_gap_where_no_other_place_of_
     name = n.name[np.flatnonzero((n.council == "Darlington").to_numpy() & world.may)[0]] + ", Darlington"
     before = gaps(name, 2023)
     said = " ".join(tool.compare(name, 2023)["read_this"])
-    assert "No other neighbourhood in Darlington could be used" in said and "partly taken out" not in said
+    assert "No other neighbourhood in Darlington could be used" in said and "taken out of the gap" not in said
     add_one(world, np.flatnonzero(np.isin(world.msoa, np.flatnonzero(n.council == "Darlington"))), 2023)
     assert np.allclose(gaps(name, 2023) - before, 1, atol=1e-6)
 

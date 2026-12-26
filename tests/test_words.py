@@ -11,6 +11,7 @@ from similar_places import tables, tool
 ROOT = Path(__file__).resolve().parents[1]
 M, CHOSEN, DRAWS, FAR, FIRST = (json.loads((ROOT / f"results/{f}.json").read_text()) for f in ("metrics", "choosing", "robust_draws", "robust_distance", "first_version"))
 README, METHOD, PAGE = ((ROOT / f).read_text(encoding="utf-8") for f in ("README.md", "docs/METHOD.md", "docs/index.html"))
+SPREAD, WHOLE = M["spread_of_the_third_year_limit"], json.loads((ROOT / "results/robust_council.json").read_text())["left_in_the_gap"]
 WAY, AGAINST, LIMIT, E, PRIDE, SINCE = M["main"]["methods"], M["main"]["against"], M["limit"], M["england"], M["pride_places"], M["years_since"]
 
 
@@ -58,13 +59,19 @@ def test_the_table_of_limits():
 @pytest.mark.parametrize("words", [
     f"In 2026 England has {E['level_2026']}.",
     f"the gap has to be over {E['limit_quarters']['3'][1]:.2f} points in the third year, for a start in 2023. That is about {E['third_year_people'][1]:.0f} people, or {E['third_year_share_of_claimants'][1]:.0%} of its claimants.",
-    f"the limit in the third year is {SINCE['3']['start_2023']:.2f} for a start in 2023. Over the start years 2015 to 2023 it runs from {SINCE['3']['lowest']:.2f} to {SINCE['3']['highest']:.2f}. The widest is a start in 2019",
+    f"the limit in the third year is between {SPREAD['places_2023_tenths'][0]:.2f} and {SPREAD['places_2023_tenths'][1]:.2f} points in eight of ten neighbourhoods. For a place with 4 claimants in 100 and 5,000 residents aged 16 to 64 it is {SINCE['3']['start_2023']:.2f}. For the same place it runs from {SINCE['3']['lowest']:.2f} to {SINCE['3']['highest']:.2f} over the start years 2015 to 2023. The widest is a start in 2019",
+    f"Without the starts of 2018 to 2020, which run into it, the range is {SPREAD['starts_without_2018_to_2020'][0]:.2f} to {SPREAD['starts_without_2018_to_2020'][1]:.2f}.",
+    f"In 20 other draws it was between {-DRAWS['smaller_than_council'][0]}% larger and {DRAWS['smaller_than_council'][1]}% smaller.",
+    f"in 2015 the council was a little better ({three(M['by_start']['2015']['methods']['council']['mean'])} against {three(M['by_start']['2015']['methods']['tool']['mean'])})",
+    f"The tool's mean gap is {AGAINST['fit']['smaller_by']}% smaller (95% range {to(AGAINST['fit']['range'])}). For a start in 2026 the two were level ({three(M['by_start']['2026']['methods']['tool']['mean'])} against {three(M['by_start']['2026']['methods']['fit']['mean'])}).",
+    f"made the test look better ({three(FIRST['main']['tool'])})",
+    f"only {WHOLE['middle']:.2f} points of it was left in the gap in the middle case",
+    f"{M['below_nought']['all_starts']} of {M['below_nought']['of']:,} comparisons in the test",
     f"{LIMIT['crossed_once_in_three_years']:.0%} of made-up neighbourhoods went over it at least once in three years. Only {LIMIT['crossed_last_two_years_same_side']:.0%} did so in both of the last two years on the same side.",
     f"We drew {M['made_up']['test']:,} made-up neighbourhoods in {M['councils']['test']} councils held back",
     f"The mean gap is {AGAINST['region_tenth']['smaller_by']}% smaller than with the same region and deprivation tenth (95% range {to(AGAINST['region_tenth']['range'])}).",
     f"with 20 other draws of councils and neighbourhoods it was {to(DRAWS['smaller_than_region_tenth'])} smaller",
-    f"for starts in 2025 and 2026 the fit alone was a little better ({three(M['by_start']['2025']['methods']['fit']['mean'])} against {three(M['by_start']['2025']['methods']['tool']['mean'])}, and {three(M['by_start']['2026']['methods']['fit']['mean'])} against {three(M['by_start']['2026']['methods']['tool']['mean'])})",
-    f"The tool's mean gap is {AGAINST['council']['smaller_by']}% smaller.",
+    f"The tool's mean gap is only {AGAINST['council']['smaller_by']}% smaller (95% range {to(AGAINST['council']['range'])}).",
     f"In the test {pct(LIMIT['main']['under'])} did (95% range {pct(LIMIT['main']['range'][0])} to {pct(LIMIT['main']['range'][1])}). In the third with the most claimants it was {pct(LIMIT['by_level']['high']['under'])}.",
     f"We took the {PRIDE['neighbourhoods']} of phase 2 as if a scheme had begun in 2023, before any of that money came. {pct(PRIDE['limit']['under'])} stayed under the limit.",
     f"({FAR['2000']['weight_in_same_council']:.0%} by weight on average, at least 2 km away)",
@@ -79,7 +86,7 @@ def test_the_sentences_of_the_readme(words):
 def test_what_the_readme_says_about_start_years():
     by = {s: d["methods"] for s, d in M["by_start"].items()}
     assert all(d["tool"]["mean"] < d["region_tenth"]["mean"] for d in by.values())  # "smaller for every start year from 2015 to 2026"
-    assert all(d["against"]["council"]["smaller_by"] < 7 for s, d in M["by_start"].items() if s < "2018")  # "the two are close"
+    assert all(abs(d["against"]["council"]["smaller_by"]) < 5 for s, d in M["by_start"].items() if s < "2018")  # "the two are close"
     third = {s: v[str(int(s) + 2)] for s, v in M["example_limits"]["4"].items() if int(s) <= 2023}
     assert max(third, key=third.get) == "2019" and [min(third.values()), max(third.values())] == [SINCE["3"]["lowest"], SINCE["3"]["highest"]]
 
@@ -104,7 +111,7 @@ def test_the_choosing_rounds():
     assert f"We chose on {CHOSEN['made_up']:,} made-up neighbourhoods in the first half, with start years {CHOSEN['starts'][0]} to {CHOSEN['starts'][-1]}" in t
 
 
-KIND, S25, S26 = M["main"]["by_kind"], M["by_start"]["2025"]["against"]["fit"], M["by_start"]["2026"]["against"]["fit"]
+KIND, C15 = M["main"]["by_kind"], M["by_start"]["2015"]["against"]["council"]
 
 
 @pytest.mark.parametrize("words", [
@@ -119,10 +126,17 @@ KIND, S25, S26 = M["main"]["by_kind"], M["by_start"]["2025"]["against"]["fit"], 
     f"Mean gap of the tool {three(WAY['tool']['mean'])}, middle {three(WAY['tool']['middle'])}, nine in ten under {three(WAY['tool']['nine_in_ten'])}. Region and tenth: {three(WAY['region_tenth']['mean'])}, {three(WAY['region_tenth']['middle'])} and {three(WAY['region_tenth']['nine_in_ten'])}.",
     f"The tool's mean gap is {AGAINST['region_tenth']['smaller_by']}% smaller than that of region and tenth (95% range {to(AGAINST['region_tenth']['range'])}, by drawing the councils again 2,000 times), {AGAINST['council']['smaller_by']}% smaller than that of the rest of the council ({to(AGAINST['council']['range'])}), {AGAINST['no_path']['smaller_by']}% smaller than with the same council and deprivation and nothing about the path ({to(AGAINST['no_path']['range'])}).",
     f"Against the straight-line fit alone it is {AGAINST['fit']['smaller_by']}% smaller ({to(AGAINST['fit']['range'])}).",
-    f"It was worse beyond the scatter for 2025 ({-S25['smaller_by']}%, range {-S25['range'][1]}% to {-S25['range'][0]}%) and 2026 ({-S26['smaller_by']}%, range {-S26['range'][1]}% to {-S26['range'][0]}%), and better beyond it for 2016 only.",
+    f"it was worse beyond the scatter for a start in 2015 ({-C15['smaller_by']}%, range {-C15['range'][1]}% to {-C15['range'][0]}%)",
+    f"The first version had {three(FIRST['main']['tool'])} for the tool and {three(FIRST['main']['fit'])} for the fit alone. With the repair they have {three(WAY['tool']['mean'])} and {three(WAY['fit']['mean'])}. With the repair and the first setting for the council, the tool has {three(FAR['2000']['tool_with_the_first_council_setting'])}.",
+    f"In rural places a plain mix of places with the same past path had {three(KIND['rural places']['path_only']['mean'])}",
+    f"With 5 km the tool is no better than the rest of the council with no distance rule ({three(FAR['5000']['council'])}).",
+    f"In the middle case {WHOLE['middle']:.2f} points were left in the gap, and in eight of ten between {WHOLE['tenths'][0]:.2f} and {WHOLE['tenths'][1]:.2f}.",
+    f"In {M['below_nought']['all_starts']} of {M['below_nought']['of']:,} comparisons (all start years) the line was below nought",
+    f"{M['made_up_that_share_ground']['middle']:.0f} of the {M['made_up']['choose']:,} share ground with the middle neighbourhood of those councils, and {M['made_up_that_share_ground']['most']} at most.",
     f"London: {three(KIND['London']['tool']['mean'])} against {three(KIND['London']['region_tenth']['mean'])} for region and tenth. Other towns and cities: {three(KIND['other towns and cities']['tool']['mean'])} against {three(KIND['other towns and cities']['region_tenth']['mean'])}. Rural places: {three(KIND['rural places']['tool']['mean'])} against {three(KIND['rural places']['region_tenth']['mean'])}.",
-    f"the gain over region and tenth was {to(DRAWS['smaller_than_region_tenth'])}, and over the fit {to(DRAWS['smaller_than_fit'])}",
-    f"With no distance to neighbours the mean gap is {three(FAR['0']['tool'])}, with 5 km instead of 2 km {three(FAR['5000']['tool'])}. If listed places are let in, it is {three(M['with_listed_places']['mean'])}.",
+    f"the gain over region and tenth was {to(DRAWS['smaller_than_region_tenth'])}, over the rest of the council {to(DRAWS['smaller_than_council'])}, and over the fit {to(DRAWS['smaller_than_fit'])}",
+    f"With no distance to neighbours the mean gap is {three(FAR['0']['tool'])}, with 5 km instead of 2 km {three(FAR['5000']['tool'])}.",
+    f"If listed places are let in, it is {three(M['with_listed_places']['mean'])}.",
     f"On average {FAR['2000']['weight_in_same_council']:.0%} of the weight is in the same council and {FAR['2000']['weight_in_same_region']:.0%} in the same region, and {FAR['2000']['places_with_1_percent']:.0f} places have a weight of 1% or more.",
     f"it held {pct(LIMIT['main']['under'])} (95% range {pct(LIMIT['main']['range'][0])} to {pct(LIMIT['main']['range'][1])}). Over all start years and years it held {pct(LIMIT['all_starts']['under'])}.",
     f"their middle rate before 2023 was {PRIDE['level']} in 100. The tool's mean gap there was {three(PRIDE['methods']['tool']['mean'])}, against {three(PRIDE['methods']['region_tenth']['mean'])} for region and tenth and {three(PRIDE['methods']['fit']['mean'])} for the fit.",
@@ -136,7 +150,10 @@ def test_what_the_method_says_about_the_fit():
     d = {s: x["against"]["fit"] for s, x in M["by_start"].items()}
     gain = [x["smaller_by"] for x in d.values()]
     assert f"between {-min(gain)}% worse and {max(gain)}% better" in flat(METHOD)
-    assert [s for s, x in d.items() if x["range"][0] > 0] == ["2016"] and [s for s, x in d.items() if x["range"][1] < 0] == ["2025", "2026"]
+    assert [s for s, x in d.items() if x["range"][0] <= 0] == ["2026"]  # "better beyond the scatter for every start but 2026"
+    c = {s: x["against"]["council"]["range"] for s, x in M["by_start"].items()}
+    assert c["2015"][1] < 0 and c["2016"][0] < 0 < c["2016"][1] and all(r[0] > 0 for s, r in c.items() if s > "2016")
+    assert min(KIND["rural places"][k]["mean"] for k in NAMES) == KIND["rural places"]["path_only"]["mean"] and FAR["5000"]["tool"] > FAR["5000"]["council"]
 
 
 def test_the_settings_in_the_method_are_those_of_the_tool():
