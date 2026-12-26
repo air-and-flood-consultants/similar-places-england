@@ -1,0 +1,102 @@
+{
+ "0": {
+  "neighbourhoods": 229,
+  "listed": 224,
+  "start_2023": {
+   "areas": 229,
+   "middle": 1.0,
+   "lowest": 1.0,
+   "highest": 1.0
+  },
+  "every_start": {
+   "areas": 2748,
+   "middle": 1.0,
+   "lowest": 1.0,
+   "highest": 1.0
+  }
+ },
+ "1": {
+  "neighbourhoods": 54,
+  "listed": 43,
+  "start_2023": {
+   "areas": 54,
+   "middle": 0.347,
+   "lowest": 0.235,
+   "highest": 0.357
+  },
+  "every_start": {
+   "areas": 648,
+   "middle": 0.272,
+   "lowest": 0.231,
+   "highest": 0.358
+  }
+ },
+ "2": {
+  "neighbourhoods": 57,
+  "listed": 50,
+  "start_2023": {
+   "areas": 57,
+   "middle": 0.149,
+   "lowest": 0.108,
+   "highest": 0.217
+  },
+  "every_start": {
+   "areas": 684,
+   "middle": 0.147,
+   "lowest": 0.103,
+   "highest": 0.217
+  }
+ },
+ "3": {
+  "neighbourhoods": 79,
+  "listed": 49,
+  "start_2023": {
+   "areas": 79,
+   "middle": 0.111,
+   "lowest": 0.061,
+   "highest": 0.156
+  },
+  "every_start": {
+   "areas": 948,
+   "middle": 0.109,
+   "lowest": 0.058,
+   "highest": 0.157
+  }
+ },
+ "4": {
+  "neighbourhoods": 85,
+  "listed": 28,
+  "start_2023": {
+   "areas": 85,
+   "middle": 0.062,
+   "lowest": 0.039,
+   "highest": 0.121
+  },
+  "every_start": {
+   "areas": 1020,
+   "middle": 0.06,
+   "lowest": 0.037,
+   "highest": 0.122
+  }
+ },
+ "5 to 9": {
+  "neighbourhoods": 852,
+  "listed": 251,
+  "start_2023": {
+   "areas": 300,
+   "middle": 0.031,
+   "lowest": 0.009,
+   "highest": 0.1
+  }
+ },
+ "10 or more": {
+  "neighbourhoods": 5500,
+  "listed": 622,
+  "start_2023": {
+   "areas": 300,
+   "middle": 0.006,
+   "lowest": -0.0,
+   "highest": 0.053
+  }
+ }
+}

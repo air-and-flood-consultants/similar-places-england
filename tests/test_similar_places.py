@@ -91,6 +91,23 @@ def test_a_change_in_the_whole_council_stays_in_the_gap_where_no_other_place_of_
     assert np.allclose(gaps(name, 2023) - before, 1, atol=1e-6)
 
 
+@pytest.mark.parametrize("name,free", [("Cliviger, Worsthorne & Lane Bottom, Burnley", 1), (2, 2), (3, 3), (4, 4), (HEBDEN, None)])
+def test_what_it_says_of_a_change_in_the_whole_council_is_what_happens(world, name, free):
+    n = tables.neighbourhoods()
+    if isinstance(name, int):  # the first neighbourhood of England with so many others to use
+        name = next(f"{n.name[m]}, {n.council[m]}" for m in range(len(n)) if world.may[m] == 0 and tool.others(tool.Area(np.flatnonzero(world.msoa == m))) == free)
+    area = tool.Area(tool._pick(name))
+    before, said = gaps(name, 2023), " ".join(tool.compare(name, 2023)["read_this"])
+    add_one(world, np.flatnonzero(np.isin(world.msoa, np.flatnonzero(world.m_council == area.council))), 2023)
+    stays = gaps(name, 2023) - before
+    if free:
+        low, high = tool.STAYS[free]
+        assert tool.others(area) == free and (stays > low / 100 - 0.005).all() and (stays < high / 100 + 0.005).all()
+        assert f"Only {free} other neighbourhood" in said and f"between {low}% and {high}%" in said and "almost all" not in said and "0% of the places" not in said
+    else:
+        assert stays.max() < 0.12 and "almost all of a change that touched a whole council was usually taken out" in said
+
+
 def test_the_fit_without_some_places_is_the_fit_learned_on_the_others():
     r = np.random.default_rng(1)
     x, y, may = r.normal(size=(60, 4)), r.normal(size=(60, 2)), np.arange(60) != 7
@@ -173,7 +190,21 @@ def test_one_area_by_name_code_small_areas_and_postcode():
     assert len(one) == 1 and one == tool._pick("hx76eu") and one[0] in by_name
 
 
+def test_every_neighbourhood_is_found_by_its_own_name_and_council():
+    """Hundreds of names have a comma in them, and so do some councils."""
+    n, own = tables.neighbourhoods(), tables.world().msoa
+    commas = n.name.str.contains(",") | n.council.str.contains(",")
+    assert commas.sum() > 699 and n.council.str.contains(",").any()
+    for i in range(len(n)):
+        assert tool._areas_of(f"{n.name[i]}, {n.council[i]}") == np.flatnonzero(own == i).tolist(), n.name[i]
+    once = n.name[commas & ~n.name.str.lower().duplicated(keep=False)]
+    for i, name in once.items():
+        assert tool._areas_of(name) == np.flatnonzero(own == i).tolist(), name
+
+
 @pytest.mark.parametrize("place,words", [
+    ("Holborn, St Giles, Camden", "Did you mean: Holborn, St Giles & Bloomsbury South, Camden"),
+    ("Wittering, Peterborough", "Did you mean: Barnack, Wittering & Wansford, Peterborough"),
     ("PE13", "part of a postcode"),
     ("PE1 3", "part of a postcode"),
     ("CF10 1EP", "not a postcode in use in England"),

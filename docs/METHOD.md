@@ -60,6 +60,18 @@ The planned idea, matching on the past path alone, lost to the simple method in 
 - With no distance to neighbours the mean gap is 0.290, with 5 km instead of 2 km 0.322. So a good part of the accuracy comes from places near by. With 5 km the tool is no better than the rest of the council with no distance rule (0.315). If listed places are let in, it is 0.301.
 - On average 70% of the weight is in the same council and 98% in the same region, and 21 places have a weight of 1% or more.
 - **A change in a whole council.** We added 1 point to every place of a council after S, for 1,000 of the test neighbourhoods. In the middle case 0.01 points were left in the gap, and in eight of ten between 0.00 and 0.03. Where no other place of the council can be used, all of it is left.
+- **Where few places of the council can be used, a part is left.** We did the same sum with every neighbourhood of England as the area, by how many others of its council can be used (`scripts/few.py`, `results/few.json`). The table has every start year for none to four, and a start in 2023 with 300 neighbourhoods drawn at random for the last two rows. The tool gives these ranges up to four.
+
+| Others of the council that can be used | Neighbourhoods | Of them on a list | Left in the gap, middle | Lowest and highest |
+|---|---|---|---|---|
+| None | 229 | 224 | 100% | 100% to 100% |
+| One | 54 | 43 | 27% | 23% to 36% |
+| Two | 57 | 50 | 15% | 10% to 22% |
+| Three | 79 | 49 | 11% | 6% to 16% |
+| Four | 85 | 28 | 6% | 4% to 12% |
+| Five to nine | 852 | 251 | 3% | 1% to 10% |
+| Ten or more | 5,500 | 622 | 1% | 0% to 5% |
+
 - In 10 of 36,000 comparisons (all start years) the line was below nought for a year or more. They count in the scores. The tool gives no answer there.
 
 **The limit.** Built to hold 90%, it held 88.3% (95% range 86.4% to 90.1%). Over all start years and years it held 88.2%.
@@ -74,7 +86,7 @@ The planned idea, matching on the past path alone, lost to the simple method in 
 | The third with the most claimants | 85.3% | 81.8% to 89.1% |
 | 186 real Pride in Place neighbourhoods, before the money | 83.5% | 79.4% to 87.4% |
 
-The Pride in Place neighbourhoods were chosen for deprivation, and their middle rate before 2023 was 6.8 in 100. The tool's mean gap there was 0.457, against 0.572 for region and tenth and 0.461 for the fit. We did not widen the limit after we saw this. The tool gives the figure in every answer for such places instead.
+The Pride in Place neighbourhoods were chosen for deprivation, and their middle rate before 2023 was 6.8 in 100. The tool's mean gap there was 0.457, against 0.572 for region and tenth and 0.461 for the fit. It was 0.9% smaller than that of the fit (95% range -3.3% to 5.3%) and 8.2% smaller than that of the rest of the council (-0.9% to 16.4%), so there it is not clearly better than either. We did not widen the limit after we saw this. The tool gives the figure in every answer for such places instead.
 
 24% of the made-up neighbourhoods in the test went over the limit in at least one of the three years. 7% did so in both 2024 and 2025 on the same side.
 

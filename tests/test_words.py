@@ -164,6 +164,27 @@ def test_the_settings_in_the_method_are_those_of_the_tool():
     assert f"plus the squared difference in the deprivation score times {(tool.POOR / 10) ** 2:g}." in t
 
 
+def test_what_is_left_of_a_change_in_a_whole_council():
+    few = json.loads((ROOT / "results/few.json").read_text())
+    names = {"0": "None", "1": "One", "2": "Two", "3": "Three", "4": "Four", "5 to 9": "Five to nine", "10 or more": "Ten or more"}
+    whole = lambda x: round(100 * x) + 0  # noqa: E731
+    for k, d in few.items():
+        v = d.get("every_start", d["start_2023"])
+        assert rows(METHOD, names[k]) == [[f"{d['neighbourhoods']:,}", str(d["listed"]), f"{whole(v['middle'])}%", f"{whole(v['lowest'])}% to {whole(v['highest'])}%"]]
+    assert sum(d["neighbourhoods"] for d in few.values()) == M["neighbourhoods"]
+    assert tool.STAYS == {int(k): (whole(few[k]["every_start"]["lowest"]), whole(few[k]["every_start"]["highest"])) for k in "1234"}
+    r = {k: f"{a}% to {b}%" for k, (a, b) in tool.STAYS.items()}
+    assert f"With only one, {r[1]} of the change stayed. With two it was {r[2]}, with three {r[3]}, and with four {r[4]}. That is the case for {sum(few[k]['neighbourhoods'] for k in '1234')} of {M['neighbourhoods']:,} neighbourhoods, and {sum(few[k]['listed'] for k in '1234')} of them are on a list. For another {few['0']['neighbourhoods']} none can be used" in flat(README)
+
+
+def test_what_is_said_of_the_pride_places_beside_the_closer_rivals():
+    way, near = PRIDE["methods"], PRIDE["against"]
+    fit, council = near["fit"], near["council"]
+    assert f"its mean gap was {three(way['tool']['mean'])}, against {three(way['fit']['mean'])} for the straight-line fit ({fit['smaller_by']}% smaller, 95% range {to(fit['range'])}) and {three(way['council']['mean'])} for the rest of the council ({council['smaller_by']}% smaller, {to(council['range'])})." in flat(README)
+    assert f"It was {fit['smaller_by']}% smaller than that of the fit (95% range {to(fit['range'])}) and {council['smaller_by']}% smaller than that of the rest of the council ({to(council['range'])})" in flat(METHOD)
+    assert fit["range"][0] < 0 and council["range"][0] < 0  # "not clearly better than either"
+
+
 def test_the_count_more_than_doubled_in_the_pandemic():
     assert E["highest_in_the_pandemic"] > 2 * E["february_2020"]
 

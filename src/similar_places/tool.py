@@ -18,6 +18,9 @@ FEWEST, MOST = 1_000, 13_000
 PLACES, EVEN, REGION, POOR, COUNCIL = 50, 1.0, 1.0, 0.5, 1.0
 NEAR, APART = 2_000, 5_000
 STRENGTH, COUNCIL_FIT = 0.01, 10.0
+STAYS = {1: (23, 36), 2: (10, 22), 3: (6, 16), 4: (4, 12)}
+"""How much of a change in a whole council stays in the gap, in per cent, lowest and highest, by how many other neighbourhoods of the council
+can be used. From scripts/few.py. With none all of it stays, and with more very little."""
 LISTS = {"town_deal": "the Town Deals (from 2019)", "pride_town": "Pride in Place phase 1 (announced from 2023)", "pride_place": "Pride in Place phase 2 (announced from 2025)"}
 
 MEASURE = "People claiming Universal Credit who are required to look for work, or Jobseeker's Allowance, in 100 residents aged 16 to 64"
@@ -31,6 +34,24 @@ LAST = "The last year has the months January to November 2026 only, and uses the
 
 class CannotAnswer(ValueError):
     """The question cannot be answered. The message says why in plain words."""
+
+
+@lru_cache(maxsize=1)
+def _names():
+    """The small areas by name, the neighbourhoods by "name" and by "name, council", and the names and councils in small letters.
+
+    Names and councils can have commas of their own ("Holborn, St Giles & Bloomsbury South"; "Bristol, City of"), so a whole text is looked up and not split.
+    """
+    small, n = tables.small_areas(), tables.neighbourhoods()
+    now = small[small.census == 2021]
+    codes = {}
+    for name, area in zip(now.name.str.lower(), now.area):
+        codes.setdefault(name, int(area))
+    names, councils, called = n.name.str.lower().str.replace(r"\s*,\s*", ", ", regex=True), n.council.str.lower(), {}
+    for i, (name, council) in enumerate(zip(names, councils)):
+        for key in {name, f"{name}, {council}"}:
+            called.setdefault(key, []).append(i)
+    return codes, called, names, councils
 
 
 def _areas_of(token: str) -> list[int]:
@@ -57,13 +78,11 @@ def _areas_of(token: str) -> list[int]:
         return [got]
     if re.fullmatch(r"[A-Z]{1,2}\d[A-Z\d]?(\d)?", up):
         raise CannotAnswer(f"{s} looks like part of a postcode. That covers thousands of homes. Please give full postcodes, such as LN6 0EY.")
-    low = s.lower()
-    name, _, council = (x.strip() for x in low.partition(","))
-    hit = small.index[(small.name.str.lower() == low) & (small.census == 2021)]
-    if len(hit):
-        return [int(small.area[hit[0]])]
-    ok = (n.name.str.lower() == name) & ((n.council.str.lower() == council) if council else True)
-    hit = np.flatnonzero(ok)
+    low = re.sub(r"\s*,\s*", ", ", s.lower()).strip(", ")
+    codes, called, names, councils = _names()
+    if low in codes:
+        return [codes[low]]
+    hit = called.get(low, [])
     if len(hit) > 1:
         some = "; ".join(f"{n.name[i]}, {n.council[i]}" for i in hit[:8])
         raise CannotAnswer(f'"{s}" is the name of {len(hit)} neighbourhoods. Please add the council: {some}{" and more" if len(hit) > 8 else ""}.')
@@ -71,7 +90,12 @@ def _areas_of(token: str) -> list[int]:
         return np.flatnonzero(tables.world().msoa == hit[0]).tolist()
     if low in {c.lower() for c in n.council}:
         raise CannotAnswer(f"{s} is a whole council. This tool is for neighbourhoods. Type: similar-places find \"{s}\" to see their names.")
-    near = n[n.name.str.lower().str.contains(name, regex=False) & ((n.council.str.lower() == council) if council else True)] if len(name) > 2 else n[:0]
+    parts, close = low.split(", "), np.zeros(len(n), bool)
+    for k in range(1, len(parts) + 1):  # any of the commas may stand between the name and the council
+        name, council = ", ".join(parts[:k]), ", ".join(parts[k:])
+        if len(name) > 2:
+            close |= (names.str.contains(name, regex=False) & councils.str.contains(council, regex=False)).to_numpy()
+    near = n[close]
     some = "; ".join(f"{a}, {b}" for a, b in zip(near.name[:8], near.council[:8]))
     raise CannotAnswer(f'No neighbourhood, small area or postcode in England is called "{s}".' + (f" Did you mean: {some}?" if some else " Neighbourhoods go by the names of the House of Commons Library."))
 
@@ -185,6 +209,11 @@ def _out(area: Area) -> np.ndarray:
     return out | (((w.m_xy - area.xy) ** 2).sum(1) <= NEAR**2)
 
 
+def others(area: Area) -> int:
+    """How many other neighbourhoods of the area's council can be used."""
+    return int((~_out(area) & (tables.world().m_council == area.council)).sum())
+
+
 def comparison(area: Area, start: int):
     """The comparison line after the start year, the places in it and their weights.
 
@@ -241,8 +270,12 @@ def _notes(area: Area, start: int, level: float, same_council: float) -> list[st
     else:
         out.append(f"The limit was built so that 90% of neighbourhoods stay under it. In the test {main:.0%} did.")
     out.append(f"With three years to look at, {g['limit']['crossed_once_in_three_years']:.0%} of made-up neighbourhoods went over the limit at least once, and {g['limit']['crossed_last_two_years_same_side']:.0%} did so in both of the last two years on the same side. One year over the limit says little.")
-    if (~_out(area) & (w.m_council == area.council)).any():
-        out.append(f"By weight, {same_council:.0%} of the places in the comparison are in the same council, at least 2 km away, and the straight-line fit takes the council into account too. In the test, almost all of a change that touched a whole council was usually taken out of the gap. So the gap shows how this area moved beside its council and places like it, and not what happened to the council as a whole.")
+    free = others(area)
+    if free > max(STAYS):
+        where = f"By weight, {same_council:.0%} of the places in the comparison are in the same council, at least 2 km away, and the" if round(100 * same_council) else "Almost none of the places in the comparison are in the same council, but the"
+        out.append(f"{where} straight-line fit learns from {free} other neighbourhoods of the council. In the test, almost all of a change that touched a whole council was usually taken out of the gap. So the gap shows how this area moved beside its council and places like it, and not what happened to the council as a whole.")
+    elif free:
+        out.append(f"Only {free} other neighbourhood{'' if free == 1 else 's'} in {area.councils[0]} could be used. Any others are on a list of schemes, share ground with this area or are within 2 km of it. So a part of a change that touched the whole council, such as one at its jobcentre, stays in the gap: between {STAYS[free][0]}% and {STAYS[free][1]}% of it where we checked this. Look at what happened in the rest of the council too.")
     else:
         out.append(f"No other neighbourhood in {area.councils[0]} could be used: each one is on a list of schemes, shares ground with this area or is within 2 km of it. So nothing in the comparison comes from the same council, and a change that touched the whole council, such as one at its jobcentre, stays in the gap.")
     if start <= 2018:
