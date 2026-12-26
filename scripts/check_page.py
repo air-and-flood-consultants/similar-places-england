@@ -4,7 +4,7 @@
     python scripts/check_page.py --show "Birchwood West | Lincoln | 2021"   opens the page at one place instead, to look at it
     python scripts/make_map.py                          writes the clean page again. Always do this afterwards.
 
-The check sets 270 areas (whole neighbourhoods, small areas put together at random, and pairs far apart) beside the tool, with each start year, and 200 answers of
+The check sets 280 areas (whole neighbourhoods, small areas put together at random, pairs far apart, and places with few others of their council to use) beside the tool, with each start year, and 200 answers of
 "plan". It also chooses every council, and 700 neighbourhoods from the list, and sees that each opens.
 """
 
@@ -48,6 +48,10 @@ def main():
         sets.append(np.argsort(((xy - xy[i]) ** 2).sum(1), kind="stable")[: rng.integers(1, 12)])
     for i, j in rng.choice(len(w.may), (10, 2), replace=False):  # two places far apart
         sets.append(np.flatnonzero((w.msoa == i) | (w.msoa == j)))
+    own = [np.flatnonzero(w.msoa == i) for i in range(len(w.may))]
+    free = np.array([tool.others(tool.Area(i)) for i in own])
+    for k in range(5):  # few other neighbourhoods of the council to use, where the words differ. One of each for both parts
+        sets += [own[i] for i in rng.choice(np.flatnonzero(free == k), 2, replace=False)]
     part = sys.argv[sys.argv.index("--part") + 1] if "--part" in sys.argv else "1"
     out = {"compare": [], "plan": [], "open": part == "open"}
     for j, s in enumerate(sets):

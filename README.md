@@ -171,7 +171,7 @@ python scripts/make_map.py
 python -m pytest
 ```
 
-`scripts/choose.py` and `scripts/robust.py` repeat how the settings were chosen and the checks with other draws.
+`scripts/choose.py` and `scripts/robust.py` repeat how the settings were chosen and the checks with other draws. `scripts/few.py` works out how much of a change in a whole council stays in the gap.
 
 ## Licence
 
