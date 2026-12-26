@@ -19,14 +19,14 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
-from page import SEQUENTIAL, bars, render, table  # noqa: E402
+from page import SEQUENTIAL, bars, legend, render, table # noqa: E402
 from similar_places import note, tables, tool  # noqa: E402
 from similar_places.model import LIKE  # noqa: E402
 
 STYLE = """<style>.pick select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;max-width:100%}.pick{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;max-width:none}.pick label{max-width:100%}
 #save{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;margin-top:12px}h3{font-size:16px;margin:20px 0 6px}.small{font-size:14px;color:var(--ink2)}ul.small{padding-left:20px;margin:10px 0}ul.small li{margin:5px 0}
-.big{font-size:20px;margin:0 0 6px}.note{border-left:4px solid var(--s2);padding:2px 0 2px 12px;margin:0 0 12px}details{margin:10px 0}summary{cursor:pointer;color:#1757ac;font-size:14px}#answer p{max-width:90ch}
-@media(max-width:600px){.pick select{width:100%!important}.pick label{width:100%}th,td{padding:7px 5px!important;font-size:12px;white-space:normal!important}.bar{grid-template-columns:1fr 54px!important}.bar span{grid-column:1/-1}}</style>"""
+.big{font-size:20px;margin:0 0 6px}.note{border-left:4px solid var(--s2);padding:2px 0 2px 12px;margin:0 0 12px}details{margin:10px 0}summary{cursor:pointer;color:#1757ac;font-size:14px}#answer p{max-width:90ch}.narrow{display:none}
+@media(max-width:600px){.wide{display:none}.narrow{display:block}.pick select{width:100%!important}.pick label{width:100%}th,td{padding:7px 5px!important;font-size:12px;white-space:normal!important}.bar{grid-template-columns:1fr 54px!important}.bar span{grid-column:1/-1}}</style>"""
 EXAMPLES = ["Hebden Bridge | Calderdale | 2023", "Hebden Bridge | Calderdale", "Camden Town & Mornington Crescent | Camden | 2020"]
 """Well-known places. The years are examples and not the start of any scheme there."""
 
@@ -47,17 +47,17 @@ def pack() -> tuple[str, list[int], np.ndarray, np.ndarray]:
     return base64.b64encode(gzip.compress(b"".join(x.tobytes() for x in parts), 9, mtime=0)).decode(), [len(a), z["fives"].shape[1], z["people"].shape[1], len(m["level"]), len(s)], lat, lon
 
 
-def limit_chart(m: dict) -> str:
-    """How the limit grows with the years since the start, for a few start years."""
-    at, wide, high = m["example_limits"]["4"], 900, 300
+def limit_chart(m: dict, wide: int, high: int, name: str) -> str:
+    """How the limit grows with the years since the start, for a few start years. Drawn twice: wide, and narrow with the same size of letters for a phone."""
+    at, right = m["example_limits"]["4"], 100 if name == "wide" else 10
     lines = {"2016": "#84b9f3", "2019": "#f47230", "2021": "#00906f", "2023": "#0e3d7e"}
-    x, y = lambda k: 50 + (wide - 190) * k / 9, lambda v: high - 40 - (high - 62) * v / 2  # noqa: E731
-    g = "".join(f'<line x1="50" x2="{wide - 140}" y1="{y(v)}" y2="{y(v)}" stroke="#e3e5e8"/><text x="42" y="{y(v) + 4}" text-anchor="end">{v:g}</text>' for v in (0, 0.5, 1, 1.5, 2))
+    x, y = lambda k: 36 + (wide - 36 - right) * k / 9, lambda v: high - 40 - (high - 62) * v / 2  # noqa: E731
+    g = "".join(f'<line x1="36" x2="{wide - right}" y1="{y(v)}" y2="{y(v)}" stroke="#e3e5e8"/><text x="30" y="{y(v) + 4}" text-anchor="end">{v:g}</text>' for v in (0, 0.5, 1, 1.5, 2))
     g += "".join(f'<text x="{x(k)}" y="{high - 20}" text-anchor="middle">{k + 1}</text>' for k in range(10)) + f'<text x="{x(4.5)}" y="{high - 3}" text-anchor="middle">year of the scheme</text>'
     for s, c in lines.items():
         v = [p for yr, p in at[s].items() if int(yr) <= 2025]
-        g += f'<polyline points="{" ".join(f"{x(k):.1f},{y(p):.1f}" for k, p in enumerate(v))}" fill="none" stroke="{c}" stroke-width="2.5"/>' + "".join(f'<circle cx="{x(k):.1f}" cy="{y(p):.1f}" r="3.5" fill="{c}"/>' for k, p in enumerate(v)) + f'<text x="{x(len(v) - 1) + 9:.1f}" y="{y(v[-1]) + 4:.1f}" fill="{c}" style="font-weight:600">start in {s}</text>'
-    return f'<div class="bars"><svg viewBox="0 0 {wide} {high}" role="img" aria-label="Line chart: the gap that nine in ten made-up neighbourhoods stayed under, by years since the start, for starts in 2016, 2019, 2021 and 2023." style="width:100%;font:13px system-ui,sans-serif;fill:#5c5c5c">{g}</svg></div>'
+        g += f'<polyline points="{" ".join(f"{x(k):.1f},{y(p):.1f}" for k, p in enumerate(v))}" fill="none" stroke="{c}" stroke-width="2.5"/>' + "".join(f'<circle cx="{x(k):.1f}" cy="{y(p):.1f}" r="3.5" fill="{c}"/>' for k, p in enumerate(v)) + (f'<text x="{x(len(v) - 1) + 9:.1f}" y="{y(v[-1]) + 4:.1f}" fill="{c}" style="font-weight:600">start in {s}</text>' if name == "wide" else "")
+    return f'<div class="bars {name}"><svg viewBox="0 0 {wide} {high}" role="img" aria-label="Line chart: the gap that nine in ten made-up neighbourhoods stayed under, by years since the start, for starts in 2016, 2019, 2021 and 2023." style="width:100%;font:13px system-ui,sans-serif;fill:#5c5c5c">{g}</svg>{"" if name == "wide" else legend([(c, f"start in {s}") for s, c in lines.items()])}</div>'
 
 
 def main():
@@ -69,10 +69,10 @@ def main():
     la, lo = mid(lat), mid(lon)
     places = [[n.name[i], int(w.m_council[i]), int(w.m_region[i]), round(la[i], 5), round(lo[i], 5), None if np.isnan(v["limits"][i, 2]) else round(float(v["limits"][i, 2]), 2), round(float(v["in_2025"][i]), 1)] for i in range(len(n))]
     words = {
-        "not_proof": tool.NOT_PROOF, "last": tool.LAST, "caution": note.CAUTION, "credit": tool.CREDIT_YEARS, "pandemic_after": tool.PANDEMIC_AFTER, "pandemic_before": tool.PANDEMIC_BEFORE,
+        "not_proof": tool.NOT_PROOF, "below": tool.BELOW, "last": tool.LAST, "caution": note.CAUTION, "credit": tool.CREDIT_YEARS, "pandemic_after": tool.PANDEMIC_AFTER, "pandemic_before": tool.PANDEMIC_BEFORE,
     }
     js = (ROOT / "scripts/page.js").read_text(encoding="utf-8")
-    fill = {"ramp": SEQUENTIAL, "fewest": tool.FEWEST, "most": tool.MOST, "first_start": tool.FIRST_START, "last": tool.LAST_YEAR, "lists": list(tool.LISTS.values()), "words": words, "like": LIKE, "strength": tool.STRENGTH, "even": tool.EVEN, "near": tool.NEAR, "apart": tool.APART,"region": tool.REGION, "council": tool.COUNCIL, "poor": tool.POOR, "places": tool.PLACES}
+    fill = {"ramp": SEQUENTIAL, "fewest": tool.FEWEST, "most": tool.MOST, "first_start": tool.FIRST_START, "last": tool.LAST_YEAR, "lists": list(tool.LISTS.values()), "words": words, "like": LIKE, "strength": tool.STRENGTH, "even": tool.EVEN, "near": tool.NEAR, "apart": tool.APART, "council_fit": tool.COUNCIL_FIT, "region": tool.REGION, "council": tool.COUNCIL, "poor": tool.POOR, "places": tool.PLACES}
     for key, value in fill.items():
         js = js.replace(f"%%{key}%%", json.dumps(value, ensure_ascii=False))
     if "%%" in js:
@@ -101,7 +101,7 @@ def main():
         legend_html='<div class="legend" id="key"></div><p class="lede" id="note" style="margin-top:8px"></p>',
         body='<h2>Your area</h2><div class="bars" id="answer"><p id="where" style="margin:0 0 10px">Opening the tables.</p><div id="result" role="status"></div><button type="button" id="save" hidden>Save the years as a spreadsheet</button></div>'
         f"<h2>How big must a gap be?</h2><p class=\"lede\">The gap that nine in ten made-up neighbourhoods stayed under, for a place with 4 claimants in 100 and 5,000 residents aged 16 to 64. In the third year it is {since['3']['start_2023']:.2f} points for a start in 2023, and {since['3']['highest']:.2f} for the start year with the widest gaps. It mostly grows with the years, jumps where the pandemic of 2020 comes after the start, and dips for a while after it.</p>"
-        + limit_chart(m)
+        + limit_chart(m, 900, 300, "wide") + limit_chart(m, 360, 300, "narrow")
         + f"<h2>How good is the comparison?</h2><p class=\"lede\">Mean gap in points for {m['made_up']['test']:,} made-up neighbourhoods in {m['councils']['test']} councils held back, 2023 to 2025. <b>A straight-line fit that names no places does as well as this tool.</b></p>"
         + bars([(names[k], main_["methods"][k]["mean"], k != "tool") for k in order], top=max(main_["methods"][k]["mean"] for k in order), fmt="{:.3f}")
         + "<h2>Does the limit hold?</h2><p class=\"lede\">The limit was built so that 90% of neighbourhoods stay under it. This is how many did in the test. In places with many claimants it is a little too low, so do not lean on a gap that is only just over.</p>"

@@ -1,0 +1,10 @@
+{
+ "what": "Scores of the first version, before publication. Its straight-line fit was learned with the later counts of the area itself and of places within 2 km in it, so they are too good. Kept to show what the repair did.",
+ "main": {"tool": 0.288, "fit": 0.288, "region_tenth": 0.345, "council": 0.315},
+ "smaller_than_region_tenth": 16.5,
+ "smaller_than_council": 8.6,
+ "limit_held": 0.881,
+ "middle_third_year_limit": 0.57,
+ "share_of_a_change_lost": {"measured_by": "the review before publication", "middle": 0.02, "over_a_tenth": 106, "of": 5589, "worst": 0.65},
+ "choosing": {"fit": 0.27, "best": 0.2639, "chosen": 0.266}
+}

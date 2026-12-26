@@ -71,6 +71,32 @@ def mix(gram: np.ndarray, even: float, steps: int = 300) -> np.ndarray:
     return w
 
 
+class Fit:
+    """A straight-line fit (ridge) of the later quarters ``y`` on what was known before, ``x``, over the places that ``may`` be used.
+
+    The sums over all places are kept, so that it can be learned again for each area without the places that must stay out.
+    """
+
+    def __init__(self, x: np.ndarray, y: np.ndarray, may: np.ndarray, strength: float):
+        self.x, self.y, self.may, self.strength = x, y, may, strength
+        u, v = x[may], y[may]
+        self.n, self.sx, self.sy, self.xx, self.xy = len(u), u.sum(0), v.sum(0), u.T @ u, u.T @ v
+
+    def without(self, out: np.ndarray):
+        """The middle and the slopes, learned without the places numbered in ``out``."""
+        out = out[self.may[out]]
+        u, v = self.x[out], self.y[out]
+        n = self.n - len(out)
+        mx, my = (self.sx - u.sum(0)) / n, (self.sy - v.sum(0)) / n
+        g = self.xx - u.T @ u - n * np.outer(mx, mx) + self.strength * n * np.eye(len(mx))
+        return mx, my, np.linalg.solve(g, self.xy - u.T @ v - n * np.outer(mx, my))
+
+    def left(self, i: np.ndarray, learned) -> np.ndarray:
+        """How far the places ``i`` went from their own fitted lines."""
+        mx, my, b = learned
+        return self.y[i] - my - (self.x[i] - mx) @ b
+
+
 LIKE = 300
 """How many made-up neighbourhoods say how big a gap has to be."""
 

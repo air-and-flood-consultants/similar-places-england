@@ -146,6 +146,18 @@ def main():
     rate = dict(zip(months, np.round(monthly / people[np.arange(len(months)) // 12] * 100, 2).tolist()))
     after = {k: x for k, x in rate.items() if "2020-04" <= k <= "2021-12"}
     m["england"] |= {"december_2025": rate["2025-12"], "january_2026": rate["2026-01"], "february_2020": rate["2020-02"], "highest_in_the_pandemic": max(after.values()), "highest_month": max(after, key=after.get)}
+    # how much the limit differs from place to place, and from start to start with and without the starts that run into the pandemic
+    ends = lambda x: [round(float(x.min()), 2), round(float(x.max()), 2)]  # noqa: E731
+    third_year = v["limits"][has, 2]
+    calm = np.array([x[str(int(s) + 2)] for s, x in at.items() if int(s) <= 2023 and s not in ("2018", "2019", "2020")])
+    m["spread_of_the_third_year_limit"] = {"places_2023_tenths": [round(float(q), 2) for q in np.quantile(third_year, [0.1, 0.9])], "places_2023_ends": ends(third_year), "starts": [m["years_since"]["3"]["lowest"], m["years_since"]["3"]["highest"]], "starts_without_2018_to_2020": ends(calm)}
+    # comparisons below nought: they stay in the test, and the tool gives no answer there
+    tool_lines = test[test.method == "tool"]
+    low = lambda d: int((d.groupby(["start", "group"]).line.min() < 0).sum())  # noqa: E731
+    m["below_nought"] = {"main": low(tool_lines[(tool_lines.start == MAIN)]), "all_starts": low(tool_lines), "of": int(tool_lines.groupby(["start", "group"]).ngroups)}
+    # the limits come from made-up neighbourhoods. How many of the 3,000 share ground with one real neighbourhood of those councils?
+    shared = np.bincount(np.concatenate([np.unique(w.msoa[g]) for g in groups_of(w, "choose")]), minlength=len(w.code))[w.split()[w.m_council] & w.may]
+    m["made_up_that_share_ground"] = {"middle": float(np.median(shared)), "most": int(shared.max())}
     m["areas_in_two_neighbourhoods"] = int((pd.read_parquet(raw / "work/areas.parquet").msoas > 1).sum())
     good = {"main": {k: v["mean"] for k, v in m["main"]["methods"].items()}, "less_than_region_tenth": m["main"]["against"]["region_tenth"], "limit": {k: v for k, v in m["limit"].items() if k != "by_start_and_year"}, "pride_places": m.get("pride_places", {}).get("limit"), "by_start_and_year": {s: {y: v["under"] for y, v in d.items()} for s, d in m["limit"]["by_start_and_year"].items()}}
     (ROOT / "data/how_good.json").write_text(json.dumps(good, indent=1) + "\n")

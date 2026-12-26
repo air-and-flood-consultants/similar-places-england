@@ -30,15 +30,82 @@ def test_the_tool_gives_the_gaps_of_the_test(case):
     assert x.min() >= 0 and abs(x.sum() - 1) < 1e-9
 
 
-def test_an_area_that_moves_away_after_the_start_shows_the_whole_step():
-    """The years after the start are never used for the line, so a step put into them comes out whole."""
-    area = tool.Area(tool._pick(HEBDEN))
-    t = model.quarters_before(2023)
-    before, i, x = tool.comparison(area, 2023)
-    area.rate = area.rate.copy()
-    area.rate[t:] += 2
-    after, j, y = tool.comparison(area, 2023)
-    assert np.array_equal(before, after) and np.array_equal(i, j) and np.array_equal(x, y)
+@pytest.fixture
+def world():
+    """The tables, to be changed in a test and put back after it."""
+    w = tables.world()
+    keep = w.claim.copy(), w.m_rate.copy()
+    tool._fit.cache_clear()
+    yield w
+    w.claim, w.m_rate = keep
+    tool._fit.cache_clear()
+
+
+def add_one(w, small, start):
+    """One more claimant in 100 residents in these small areas, from the start year on, in every table the tool reads."""
+    t = model.quarters_before(start)
+    w.claim[small, t:] += w.pop[small, t:] / 100
+    for m in np.unique(w.msoa[small]):
+        i = w.msoa == m
+        w.m_rate[m] = w.claim[i].sum(0) / w.pop[i].sum(0) * 100
+    tool._fit.cache_clear()
+
+
+def gaps(places, start):
+    area = tool.Area(tool._pick(places))
+    line, *_ = tool.comparison(area, start)
+    return area.rate[-len(line):] - line
+
+
+# councils with one neighbourhood that is not on a list, where the first version hid up to two thirds of a change, and ordinary ones
+@pytest.mark.parametrize("start", [2016, 2023])
+@pytest.mark.parametrize("council", ["Darlington", "Burnley", "Nuneaton and Bedworth", "Peterborough", "Calderdale", "Camden"])
+def test_a_change_in_the_area_itself_comes_out_whole(world, council, start):
+    """The area's own later counts must not be in anything the comparison is made from."""
+    n = tables.neighbourhoods()
+    m = np.flatnonzero((n.council == council).to_numpy() & world.may)[0]
+    for small in (np.flatnonzero(world.msoa == m), np.flatnonzero(world.msoa == m)[:2]):  # a whole neighbourhood, and a part of one
+        codes = tables.small_areas().query("census == 2021")
+        places = codes.index[codes.area.isin(small)].tolist()
+        before = gaps(places, start)
+        add_one(world, small, start)
+        assert np.allclose(gaps(places, start) - before, 1, atol=1e-6)
+
+
+def test_a_change_next_door_is_not_in_the_comparison(world):
+    area = tool.Area(tool._pick("Camden Town & Mornington Crescent, Camden"))
+    close = np.flatnonzero((((world.m_xy - area.xy) ** 2).sum(1) <= tool.NEAR**2) & world.may)
+    close = close[~np.isin(close, area.msoas)]
+    before = tool.comparison(area, 2023)[0]
+    add_one(world, np.flatnonzero(np.isin(world.msoa, close)), 2023)
+    assert len(close) > 3 and np.allclose(before, tool.comparison(area, 2023)[0], atol=1e-6)
+
+
+def test_a_change_in_the_whole_council_stays_in_the_gap_where_no_other_place_of_it_can_be_used(world):
+    n = tables.neighbourhoods()
+    name = n.name[np.flatnonzero((n.council == "Darlington").to_numpy() & world.may)[0]] + ", Darlington"
+    before = gaps(name, 2023)
+    said = " ".join(tool.compare(name, 2023)["read_this"])
+    assert "No other neighbourhood in Darlington could be used" in said and "partly taken out" not in said
+    add_one(world, np.flatnonzero(np.isin(world.msoa, np.flatnonzero(n.council == "Darlington"))), 2023)
+    assert np.allclose(gaps(name, 2023) - before, 1, atol=1e-6)
+
+
+def test_the_fit_without_some_places_is_the_fit_learned_on_the_others():
+    r = np.random.default_rng(1)
+    x, y, may = r.normal(size=(60, 4)), r.normal(size=(60, 2)), np.arange(60) != 7
+    out = np.array([3, 7, 20])  # 7 may not be used anyway
+    mx, my, b = model.Fit(x, y, may, 0.01).without(out)
+    left = np.setdiff1d(np.arange(60), out)
+    mx2, my2, b2 = model.Fit(x[left], y[left], np.ones(57, bool), 0.01).without(np.array([], int))
+    assert np.allclose(mx, mx2) and np.allclose(my, my2) and np.allclose(b, b2)
+
+
+def test_a_comparison_below_nought_is_no_answer(monkeypatch):
+    real = tool.comparison
+    monkeypatch.setattr(tool, "comparison", lambda area, start: (real(area, start)[0] - 5, *real(area, start)[1:]))
+    with pytest.raises(tool.CannotAnswer, match="below nought"):
+        tool.compare(HEBDEN, 2023)
 
 
 def test_the_limit_is_the_gap_that_nine_in_ten_like_places_stayed_under():
@@ -211,7 +278,9 @@ def test_files_that_are_not_a_border(tmp_path):
     f = tmp_path / "x.geojson"
     with pytest.raises(tool.CannotAnswer, match="Could not read"):
         tool.inside(f)
-    for text, words in (("not json", "not a GeoJSON"), ("[1, 2]", "not a GeoJSON"), ('{"type": "Point", "coordinates": [0, 51]}', "no border"), ('{"type": "FeatureCollection", "features": []}', "no border"), ('{"type": "Polygon", "coordinates": [[[400000, 420000], [401000, 420000], [401000, 421000], [400000, 420000]]]}', "not latitude and longitude")):
+    ring = '{"type": "Polygon", "coordinates": %s}'
+    broken = ['{"type": "FeatureCollection", "features": [null]}', '{"type": "FeatureCollection", "features": null}', "3", ring % '[[["a", "b"], ["c", "d"]]]', ring % "null", ring % "[[1, 2, 3]]", ring % "[[[1], [2]]]", ring % '"abc"', '{"type": "MultiPolygon", "coordinates": [1]}']
+    for text, words in (*((t, "not a GeoJSON file") for t in broken), (ring % "[[]]", "no border"), (ring % "[[[NaN, 51], [0, 52], [1, 51]]]", "not latitude and longitude"), ("not json", "not a GeoJSON"), ("[1, 2]", "not a GeoJSON"), ('{"type": "Point", "coordinates": [0, 51]}', "no border"), ('{"type": "FeatureCollection", "features": []}', "no border"), ('{"type": "Polygon", "coordinates": [[[400000, 420000], [401000, 420000], [401000, 421000], [400000, 420000]]]}', "not latitude and longitude")):
         f.write_text(text)
         with pytest.raises(tool.CannotAnswer, match=words):
             tool.inside(f)

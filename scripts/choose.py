@@ -1,6 +1,7 @@
 """Choose the method and its settings on half of the councils, with start years 2016 to 2020 (nothing after 2022 is read).
 
-    python scripts/choose.py --raw <folder> --start 2016      (one start year, so that several can run side by side)
+    python scripts/choose.py --raw <folder> --start 2016      (one start year and round, so that several can run side by side)
+    python scripts/choose.py --raw <folder> --all             (all start years and rounds, about an hour)
     python scripts/choose.py --raw <folder> --join
 """
 
@@ -69,10 +70,11 @@ def fourth(t: Task):
     """Added after the third look: the fit put right by the places most like the area, so that the line has named places in it."""
     for c in (10.0, 30.0):
         yield f"straight-line fit with deprivation and council {c}, 0.01", 7, lambda c=c: t.fit(0.01, True, True, c)
-    for near_council in (0.0, 0.5, 1.0):
-        for k, even in ((50, 1.0), (20, None)):
+    mixes = [(k, even, 1.0, 0.5, near) for near in (0.0, 0.5, 1.0) for k, even in ((50, 1.0), (20, None))]
+    for c in (3.0, 10.0, 30.0):  # 3 and 30 were added after the first review, when the fit no longer learned from the area itself
+        for m in mixes:
             for share in (0.5, 1.0):
-                yield f"fit and alike, {k}, {'plain mean' if even is None else 'mix'}, council {near_council}, share {share}", 8, lambda a=(10.0, k, even, 1.0, 0.5, near_council, share): t.both(*a)
+                yield f"fit with council {c} and alike, {m[0]}, {'plain mean' if m[1] is None else 'mix'}, council {m[4]}, share {share}", 8, lambda c=c, m=m, share=share: t.both(c, m, share, mixes)
 
 
 def main():
@@ -81,16 +83,19 @@ def main():
     ap.add_argument("--start", type=int, choices=STARTS)
     ap.add_argument("--join", action="store_true")
     ap.add_argument("--round", type=int, default=1, choices=(1, 2, 3, 4))
+    ap.add_argument("--all", action="store_true")
     o = ap.parse_args()
-    tail, ways = {1: ("", tries), 2: ("_second", second), 3: ("_third", third), 4: ("_fourth", fourth)}[o.round]
     out, began = o.raw / "work", time.time()
-    if o.start:
+    if o.start or o.all:
         w = World(o.raw)
         groups = made_up(w, w.split(), MANY, 11)
-        t = Task(w, groups, o.start)
-        rows = [{"method": name, "rank": rank, "start": o.start, "year": h + 1, "mean": g.mean(), "middle": np.median(g), "nine": np.quantile(g, 0.9)} for name, rank, f in ways(t) for h, g in enumerate(np.abs(t.gap(f())).T)]
-        pd.DataFrame(rows).to_csv(out / f"choose_{o.start}{tail}.csv", index=False)
-        print(o.start, "done", len(rows), f"in {time.time() - began:.0f} s")
+    for start in STARTS if o.all else [o.start] if o.start else []:
+        t = Task(w, groups, start)
+        for k in (1, 2, 3, 4) if o.all else (o.round,):
+            tail, ways = {1: ("", tries), 2: ("_second", second), 3: ("_third", third), 4: ("_fourth", fourth)}[k]
+            rows = [{"method": name, "rank": rank, "start": start, "year": h + 1, "mean": g.mean(), "middle": np.median(g), "nine": np.quantile(g, 0.9)} for name, rank, f in ways(t) for h, g in enumerate(np.abs(t.gap(f())).T)]
+            pd.DataFrame(rows).to_csv(out / f"choose_{start}{tail}.csv", index=False)
+            print(start, "round", k, "done", len(rows), f"in {time.time() - began:.0f} s", flush=True)
     if o.join:
         d = pd.concat([pd.read_csv(f) for s in STARTS for f in sorted(out.glob(f"choose_{s}*.csv"))]).drop_duplicates(["method", "start", "year"])
         s = d.groupby(["rank", "method"])[["mean", "middle", "nine"]].mean().reset_index().sort_values("mean")

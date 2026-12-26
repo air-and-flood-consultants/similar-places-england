@@ -15,12 +15,14 @@ An area has a scheme that began in year S. What would its claimant count have be
 
 ## The comparison line
 
-1. **Leave out** listed neighbourhoods, those that share ground with the area, and those with their centre within 2 km, because a scheme next door may spill over.
-2. **Pick 50 places like it.** The distance between two places is the mean squared difference of their quarterly rates before S, plus 1 if they are in different regions, plus 0.25 if they are in different councils, plus the squared difference in the deprivation score times 0.0025.
+1. **Leave out** listed neighbourhoods, those that share ground with the area, and those with their centre within 2 km, because a scheme next door may spill over. They have no part in any of the steps below.
+2. **Pick 50 places like it.** The distance between two places is the mean squared difference of their quarterly rates before S, plus 1 if they are in different regions, plus 1 if they are in different councils, plus the squared difference in the deprivation score times 0.0025.
 3. **Weigh them** so that their mix comes nearest to the area on the same measures. Weights cannot be negative and add to one. A term pulls them towards equal weights, so that a few places do not carry it all.
-4. **Put the mix right.** A straight-line fit (ridge) over all 5,589 places says what the rate of a place becomes after S, from its path before S, its region, council and deprivation. The comparison line is the fitted line of the area, plus the weighted mean of how far the 50 places went from their own fitted lines. This is known as an augmented synthetic control.
+4. **Put the mix right.** A straight-line fit (ridge) over the other places, up to 5,589, says what the rate of a place becomes after S, from its path before S, its region, council and deprivation. It is learned again for each area, without the places of step 1. So nothing that happened in the area itself after S is in its comparison: if its count goes up by 1 point after S, the gap grows by 1 point. The comparison line is the fitted line of the area, plus the weighted mean of how far the 50 places went from their own fitted lines. This is known as an augmented synthetic control.
 
 Before S the picture shows the mix of the 50 places, moved up or down so that its last year agrees with the area. That part of the line is only there to look at.
+
+The sums can put the line below nought where few people claim. No count can be that low, so the tool gives no answer if it happens for a whole year.
 
 ## How big a gap has to be
 
@@ -34,14 +36,14 @@ The councils were divided at random: 148 to choose on and 148 for the test. We c
 
 | Round | What we tried | Best mean gap |
 |---|---|---|
-| 1, as planned | England 0.584, rest of council 0.393, same region and deprivation tenth 0.356, same level in the year before 0.462, nearest past paths 0.403, weighted mix of nearest past paths 0.387, straight-line fit 0.343 | 0.343 |
+| 1, as planned | England 0.584, rest of council 0.393, same region and deprivation tenth 0.356, same level in the year before 0.462, nearest past paths 0.403, weighted mix of nearest past paths 0.387, straight-line fit 0.346 | 0.346 |
 | 2 | places that are also in the same region or council and about as deprived | 0.298 |
-| 3 | a wider choice of the same: 0.291. A rival that knows council and deprivation but nothing about the path: 0.323. The fit with council and deprivation: 0.270 | 0.270 |
-| 4 | the mix put right by the fit | 0.264 |
+| 3 | a wider choice of the same: 0.291. A rival that knows council and deprivation but nothing about the path: 0.323. The fit with council and deprivation: 0.291 | 0.291 |
+| 4 | the mix put right by the fit | 0.275 |
 
-The planned idea, matching on the past path alone, lost to the simple method in round 1. With half of the correction the last method had 0.264, with all of it 0.266. We took all of it: one setting less, and within the 2% that we had set beforehand as a tie. The fit alone was 2.3% behind the best and 1.5% behind the one we took, so the choice between them was close already. `results/choosing.json` holds the score of everything we tried.
+The planned idea, matching on the past path alone, lost to the simple method in round 1. Our rule was to take the simplest method within 2% of the best. No simpler one came that near: the fit alone was 5.8% behind. `results/choosing.json` holds the score of everything we tried.
 
-After the test we changed no setting of the method. We did change how two decimals are rounded, so that the page and the tool agree.
+**A fault that we repaired after the first test.** In the first version the straight-line fit was learned over all places at once. So the later counts of the area itself were in it, and part of a real change was taken out of the gap. In the middle neighbourhood 2% of a change was lost, in 106 of 5,589 more than a tenth, and in the worst case 65%. The worst cases were in councils with only one neighbourhood that is not on a list, such as Darlington. The same fault was in the test and made the scores too good. An independent review before publication found it. We repaired it and chose all settings again with the same rule, on the choosing councils only. One setting changed: another council now counts for 1 in step 2, and not for 0.25.
 
 ## The test
 

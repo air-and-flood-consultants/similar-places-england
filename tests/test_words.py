@@ -9,7 +9,7 @@ import pytest
 from similar_places import tables, tool
 
 ROOT = Path(__file__).resolve().parents[1]
-M, CHOSEN, DRAWS, FAR = (json.loads((ROOT / f"results/{f}.json").read_text()) for f in ("metrics", "choosing", "robust_draws", "robust_distance"))
+M, CHOSEN, DRAWS, FAR, FIRST = (json.loads((ROOT / f"results/{f}.json").read_text()) for f in ("metrics", "choosing", "robust_draws", "robust_distance", "first_version"))
 README, METHOD, PAGE = ((ROOT / f).read_text(encoding="utf-8") for f in ("README.md", "docs/METHOD.md", "docs/index.html"))
 WAY, AGAINST, LIMIT, E, PRIDE, SINCE = M["main"]["methods"], M["main"]["against"], M["limit"], M["england"], M["pride_places"], M["years_since"]
 
@@ -92,10 +92,14 @@ def test_the_choosing_rounds():
     assert f"about as deprived | {three(best('2', ''))} |" in t
     assert f"a wider choice of the same: {three(best('3', 'alike'))}. A rival that knows council and deprivation but nothing about the path: {three(best('3', 'same council'))}. The fit with council and deprivation: {three(best('3', 'straight-line fit'))} | {three(best('3', ''))} |" in t
     assert f"the mix put right by the fit | {three(best('4', ''))} |" in t
-    half, all_of_it, fit = (r["4"][f"fit and alike, 50, mix, council 0.5, share {s}"] for s in (0.5, 1.0)), None, r["3"]["straight-line fit with deprivation and council 10.0, 0.01"]
-    half, all_of_it = half
-    assert f"With half of the correction the last method had {three(half)}, with all of it {three(all_of_it)}." in t and all_of_it < half * 1.02
-    assert f"The fit alone was {fit / half - 1:.1%} behind the best and {fit / all_of_it - 1:.1%} behind the one we took" in t
+    s = M["settings"]
+    ours = r["4"][f"fit with council {tool.COUNCIL_FIT} and alike, {s['places']}, mix, council {s['council']}, share 1.0"]
+    assert ours == min(v for d in r.values() for v in d.values())  # the settings of the tool are the ones that won
+    others = {m: v for k in "123" for m, v in r[k].items()} | {m: v for m, v in r["4"].items() if m.startswith("straight")}
+    assert min(others.values()) > ours * 1.02 and min(others, key=others.get).startswith("straight-line fit")  # "No simpler one came that near"
+    assert f"the fit alone was {min(others.values()) / ours - 1:.1%} behind" in t
+    lost = FIRST["share_of_a_change_lost"]
+    assert f"In the middle neighbourhood {lost['middle']:.0%} of a change was lost, in {lost['over_a_tenth']} of {lost['of']:,} more than a tenth, and in the worst case {lost['worst']:.0%}." in t
     assert f"did worse than a plain average of areas in the same region and deprivation tenth ({three(best('1', 'weighted mix'))} against {three(best('1', 'region and tenth'))})" in flat(README)
     assert f"We chose on {CHOSEN['made_up']:,} made-up neighbourhoods in the first half, with start years {CHOSEN['starts'][0]} to {CHOSEN['starts'][-1]}" in t
 
@@ -109,7 +113,7 @@ KIND, S25, S26 = M["main"]["by_kind"], M["by_start"]["2025"]["against"]["fit"], 
     f"the {M['neighbourhoods']:,} middle-sized census areas",
     f"{M['areas_in_two_neighbourhoods']} of our small areas have pieces in two neighbourhoods",
     f"That leaves {M['may_compare']:,} of {M['neighbourhoods']:,}.",
-    f"over all {M['may_compare']:,} places",
+    f"over the other places, up to {M['may_compare']:,},",
     f"We drew {M['made_up']['choose']:,} made-up neighbourhoods in {M['councils']['choose']} councils",
     f"{M['councils']['choose']} to choose on and {M['councils']['test']} for the test",
     f"Mean gap of the tool {three(WAY['tool']['mean'])}, middle {three(WAY['tool']['middle'])}, nine in ten under {three(WAY['tool']['nine_in_ten'])}. Region and tenth: {three(WAY['region_tenth']['mean'])}, {three(WAY['region_tenth']['middle'])} and {three(WAY['region_tenth']['nine_in_ten'])}.",

@@ -18,7 +18,7 @@ import pandas as pd
 
 from methods import Task, World, made_up
 
-MIX = (50, 1.0, 1.0, 0.5, 0.5)
+MIX = (50, 1.0, 1.0, 0.5, 1.0)
 """How many places, how even, and what another region, ten points of deprivation and another council count for."""
 COUNCIL_FIT = 10.0
 MANY = 3000
@@ -36,7 +36,7 @@ def groups_of(w: World, which: str) -> list[np.ndarray]:
 
 def methods(t: Task) -> dict:
     return {
-        "tool": lambda: t.both(COUNCIL_FIT, *MIX),
+        "tool": lambda: t.both(COUNCIL_FIT, MIX),
         "fit": lambda: t.fit(0.01, True, True, COUNCIL_FIT),
         "mix": lambda: t.alike(*MIX, "add"),
         "no_path": lambda: t.no_path(5, 0.5),
@@ -65,9 +65,9 @@ def main():
         t = Task(w, groups, start, 12)
         out = []
         for name, f in methods(t).items():
-            g = t.gap(f())
+            g = t.gap(line := f())
             for h in range(g.shape[1]):
-                out.append(pd.DataFrame({"method": name, "group": np.arange(len(groups)), "start": start, "year": start + h, "gap": g[:, h].astype("float32")}))
+                out.append(pd.DataFrame({"method": name, "group": np.arange(len(groups)), "start": start, "year": start + h, "gap": g[:, h].astype("float32"), "line": line[:, 4 * h : 4 * h + 4].mean(1).astype("float32")}))
         d = pd.concat(out)
         i = d.group.to_numpy()
         d = d.assign(council=t.council[i], level=t.level[i].astype("float32"), size=t.pop[i, t.t - 1].astype("int32"))

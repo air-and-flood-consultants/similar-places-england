@@ -10,7 +10,7 @@ import pandas as pd
 from scipy.spatial import cKDTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from similar_places.model import carry, mix, nearest, products, products_of_groups, quarters_before, unlike  # noqa: E402
+from similar_places.model import Fit, carry, mix, nearest, products, products_of_groups, quarters_before, unlike  # noqa: E402
 
 NEAR = 2_000
 """Places whose centre is this close, in metres, are not used for comparison."""
@@ -199,24 +199,40 @@ class Task:
         line = w.m_rate[i, : self.end].mean(1)
         return carry(self.level[:, None], self._level(line), line[:, self.t :], way)
 
-    def fit(self, strength, regions=True, poor=False, council=0.0):
-        """A straight-line fit of each later quarter on the earlier path, learned over all places that may be used."""
-        w, t = self.w, self.t
+    def fit(self, strength, regions=True, poor=False, council=0.0, mixes=None):
+        """A straight-line fit of each later quarter on the earlier path, learned over all places that may be used.
+
+        It is learned again for each area without the area's own neighbourhoods and those close by, so that nothing that happened there after the
+        start is in it. ``mixes`` (places and weights) also gives how far such a mix went from its own fitted lines.
+        """
+        w, t, key = self.w, self.t, ("fit", strength, regions, poor, council)
+        if key in self.kept and mixes is None:
+            return self.kept[key]
         none = lambda r: np.zeros((len(r), 0))  # noqa: E731
         reg = lambda r, d, c: np.hstack([np.eye(9)[r] * 3 if regions else none(r), d[:, None] / 10 if poor else none(r), np.eye(len(w.councils))[c] * council if council else none(r)])  # noqa: E731
-        ok = w.may
-        x, y = np.hstack([w.m_rate[ok, :t], reg(w.m_region[ok], w.m_imd[ok], w.m_council[ok])]), w.m_rate[ok, t : self.end]
+        f = Fit(np.hstack([w.m_rate[:, :t], reg(w.m_region, w.m_imd, w.m_council)]), w.m_rate[:, t : self.end], w.may, strength)
         q = np.hstack([self.rate[:, :t], reg(self.region, self.imd, self.council)])
-        mx, my = x.mean(0), y.mean(0)
-        u = x - mx
-        b = np.linalg.solve(u.T @ u + strength * len(u) * np.eye(u.shape[1]), u.T @ (y - my))
-        self.left = np.zeros((len(ok), y.shape[1]))
-        self.left[ok] = y - my - u @ b
-        return my + (q - mx) @ b
+        line = np.zeros((len(q), self.end - t))
+        left = [np.zeros_like(line) for _ in mixes or []]
+        for j in range(len(q)):
+            learned = f.without(np.flatnonzero(self.banned[j]))
+            mx, my, b = learned
+            line[j] = my + (q[j] - mx) @ b
+            for (i, x), out in zip(mixes or [], left):
+                out[j] = x[j] @ f.left(i[j], learned)
+        self.kept[key] = line
+        return line if mixes is None else (line, left)
 
-    def both(self, council, k, even, region, poor, near_council, share=1.0):
-        """The straight-line fit, put right by how far the places most like the area went from their own fitted lines."""
-        line = self.fit(0.01, True, True, council)
-        self.alike(k, even, region, poor, near_council, "add")
-        i, x = self.kept[k, even, region, poor, near_council]
-        return line + share * np.einsum("nk,nkt->nt", x, self.left[i])
+    def both(self, council, mix_of, share=1.0, others=()):
+        """The straight-line fit, put right by how far the places most like the area went from their own fitted lines.
+
+        ``mix_of`` holds the settings of ``alike``. ``others`` are further ones that will be asked for, so that all are worked out in one go.
+        """
+        fit_of = (0.01, True, True, council)
+        if ("left", fit_of, mix_of) not in self.kept:
+            many = list(dict.fromkeys((mix_of, *others)))
+            for m in many:
+                self.alike(*m, "add")
+            _, left = self.fit(*fit_of, mixes=[self.kept[m] for m in many])
+            self.kept |= {("left", fit_of, m): v for m, v in zip(many, left)}
+        return self.kept[("fit", *fit_of)] + share * self.kept["left", fit_of, mix_of]

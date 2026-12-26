@@ -10,12 +10,12 @@ from pathlib import Path
 import numpy as np
 
 from . import tables
-from .model import LIKE, like, limits, mix, nearest, products, products_of_groups, quarters_before, unlike
+from .model import LIKE, Fit, like, limits, mix, nearest, products, products_of_groups, quarters_before, unlike
 
 FIRST_START, LAST_YEAR = 2015, 2026
 FEWEST, MOST = 1_000, 13_000
 """People aged 16 to 64. The made-up neighbourhoods in the test were about this big."""
-PLACES, EVEN, REGION, POOR, COUNCIL = 50, 1.0, 1.0, 0.5, 0.5
+PLACES, EVEN, REGION, POOR, COUNCIL = 50, 1.0, 1.0, 0.5, 1.0
 NEAR, APART = 2_000, 5_000
 STRENGTH, COUNCIL_FIT = 0.01, 10.0
 LISTS = {"town_deal": "the Town Deals (from 2019)", "pride_town": "Pride in Place phase 1 (announced from 2023)", "pride_place": "Pride in Place phase 2 (announced from 2025)"}
@@ -25,6 +25,7 @@ NOT_PROOF = "This does not show why the area moved. A gap can come from a scheme
 CREDIT_YEARS = "Universal Credit reached jobcentres at different times between 2016 and 2018, and asks more people to look for work than the benefit before it. A gap in those years and after can come from that."
 PANDEMIC_AFTER = "The count more than doubled in the pandemic, more in some places than in others. The limits for 2020 and after are wide for that reason."
 PANDEMIC_BEFORE = "The years before the start include the pandemic, when the count more than doubled."
+BELOW = "The comparison for this area comes out below nought in at least one year, which no real count can be. The area is too unlike the places it would be compared with, so there is no answer for this start year."
 LAST = "The last year has the months January to November 2026 only, and uses the residents of mid-2025."
 
 
@@ -99,13 +100,15 @@ def inside(path: str | Path) -> list[int]:
         raise CannotAnswer(f"Could not read {path}: {e.strerror or e}.") from e
     except ValueError as e:
         raise CannotAnswer(f"{path} is not a GeoJSON file.") from e
-    if not isinstance(g, dict):
-        raise CannotAnswer(f"{path} is not a GeoJSON file.")
-    shapes = [f.get("geometry") or {} for f in g.get("features", [])] if g.get("type") == "FeatureCollection" else [g.get("geometry") or {}] if g.get("type") == "Feature" else [g]
-    rings = [r for s in shapes for p in ({"Polygon": [s.get("coordinates")], "MultiPolygon": s.get("coordinates")}.get(s.get("type")) or []) for r in p]
+    try:
+        shapes = [f.get("geometry") or {} for f in g.get("features", [])] if g.get("type") == "FeatureCollection" else [g.get("geometry") or {}] if g.get("type") == "Feature" else [g]
+        rings = [[(float(c[0]), float(c[1])) for c in r] for s in shapes for p in ({"Polygon": [s.get("coordinates")], "MultiPolygon": s.get("coordinates")}.get(s.get("type")) or []) for r in p]
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError) as e:  # a list where an object should be, a word where a number should be
+        raise CannotAnswer(f"{path} is not a GeoJSON file, or a part of it is broken. Please save the border again.") from e
+    rings = [r for r in rings if r]
     if not rings:
         raise CannotAnswer(f"There is no border in {path}. It needs a polygon, not points or lines.")
-    if max(abs(float(v)) for r in rings for c in r for v in c[:2]) > 180:
+    if not all(np.isfinite(c).all() for r in rings for c in r) or max(abs(v) for r in rings for c in r for v in c) > 180:
         raise CannotAnswer(f"The numbers in {path} are not latitude and longitude. Please save the border again as GeoJSON in WGS 84 (EPSG:4326).")
     from pyproj import Transformer
 
@@ -148,17 +151,11 @@ def _year(start) -> int:
 
 
 @lru_cache(maxsize=4)
-def _fit(t: int):
-    """The straight-line fit for one start, learned over all neighbourhoods that may be used: its middle, slopes, and what it left over at each of them."""
+def _fit(t: int) -> Fit:
+    """The sums of the straight-line fit for one start, over all neighbourhoods that may be used."""
     w = tables.world()
     x = np.hstack([w.m_rate[:, :t], np.eye(9)[w.m_region] * 3, w.m_imd[:, None] / 10, np.eye(len(w.councils))[w.m_council] * COUNCIL_FIT])
-    y, ok = w.m_rate[:, t:], w.may
-    mx, my = x[ok].mean(0), y[ok].mean(0)
-    u = x[ok] - mx
-    b = np.linalg.solve(u.T @ u + STRENGTH * len(u) * np.eye(u.shape[1]), u.T @ (y[ok] - my))
-    left = np.zeros_like(y)
-    left[ok] = y[ok] - my - u @ b
-    return mx, my, b, left
+    return Fit(x, w.m_rate[:, t:], w.may, STRENGTH)
 
 
 class Area:
@@ -180,12 +177,21 @@ class Area:
         self.msoas = np.unique(w.msoa[self.i])
 
 
+def _out(area: Area) -> np.ndarray:
+    """True for the neighbourhoods that stay out of the comparison: listed ones, the area's own and those close to it."""
+    w = tables.world()
+    out = ~w.may
+    out[area.msoas] = True
+    return out | (((w.m_xy - area.xy) ** 2).sum(1) <= NEAR**2)
+
+
 def comparison(area: Area, start: int):
-    """The comparison line after the start year, the places in it and their weights."""
+    """The comparison line after the start year, the places in it and their weights.
+
+    The places in ``_out`` have no part in it: not among the 50 places, and not in what the straight-line fit learns from.
+    """
     w, t = tables.world(), quarters_before(start)
-    banned = ~w.may
-    banned[area.msoas] = True
-    banned |= ((w.m_xy - area.xy) ** 2).sum(1) <= NEAR**2
+    banned = _out(area)
     own = area.rate[None, :t]
     d = unlike(own, w.m_rate[:, :t])[0] + REGION**2 * (w.m_region != area.region) + COUNCIL**2 * (w.m_council != area.council) + ((area.imd - w.m_imd) / 10 * POOR) ** 2
     i = nearest(np.where(banned, np.inf, d)[None], PLACES)
@@ -193,9 +199,11 @@ def comparison(area: Area, start: int):
     gram = products(w.m_rate[i, :t], own) + e[:, :, None] * e[:, None, :]
     gram += products_of_groups(w.m_region[i], np.array([area.region]), REGION) + products_of_groups(w.m_council[i], np.array([area.council]), COUNCIL)
     x = mix(gram, EVEN)[0]
-    mx, my, b, left = _fit(t)
+    fit = _fit(t)
+    learned = fit.without(np.flatnonzero(banned))
+    mx, my, b = learned
     q = np.concatenate([area.rate[:t], np.eye(9)[area.region] * 3, [area.imd / 10], np.eye(len(w.councils))[area.council] * COUNCIL_FIT])
-    return my + (q - mx) @ b + x @ left[i[0]], i[0], x
+    return my + (q - mx) @ b + x @ fit.left(i[0], learned), i[0], x
 
 
 def _years(line: np.ndarray, start: int) -> np.ndarray:
@@ -233,10 +241,10 @@ def _notes(area: Area, start: int, level: float, same_council: float) -> list[st
     else:
         out.append(f"The limit was built so that 90% of neighbourhoods stay under it. In the test {main:.0%} did.")
     out.append(f"With three years to look at, {g['limit']['crossed_once_in_three_years']:.0%} of made-up neighbourhoods went over the limit at least once, and {g['limit']['crossed_last_two_years_same_side']:.0%} did so in both of the last two years on the same side. One year over the limit says little.")
-    if (w.may & (w.m_council == area.council)).any():
-        out.append(f"By weight, {same_council:.0%} of the places in the comparison are in the same council, at least 2 km away. So a change that touched the whole council is partly taken out of the gap.")
+    if (~_out(area) & (w.m_council == area.council)).any():
+        out.append(f"By weight, {same_council:.0%} of the places in the comparison are in the same council, at least 2 km away, and the straight-line fit takes the council into account too. So a change that touched the whole council is partly taken out of the gap.")
     else:
-        out.append(f"Every neighbourhood in {area.councils[0]} is on one of the lists of schemes, so none of them is in the comparison. A change that touched the whole council, such as one at its jobcentre, stays in the gap.")
+        out.append(f"No other neighbourhood in {area.councils[0]} could be used: each one is on a list of schemes, shares ground with this area or is within 2 km of it. So nothing in the comparison comes from the same council, and a change that touched the whole council, such as one at its jobcentre, stays in the gap.")
     if start <= 2018:
         out.append(CREDIT_YEARS)
     out.append(PANDEMIC_AFTER if start <= 2020 else PANDEMIC_BEFORE)
@@ -276,6 +284,8 @@ def compare(places=None, start=2023, boundary=None) -> dict:
     lim = limits([level], [size], lv, sz, gaps)[0]
     near = np.abs(gaps[like([level], [size], lv, sz)[0]])
     own, other = _years(area.rate[t:], s), _years(line, s)
+    if other.min() < 0:
+        raise CannotAnswer(BELOW)
     years = []
     for j, year in enumerate(range(s, LAST_YEAR + 1)):
         g = own[j] - other[j]
@@ -291,7 +301,7 @@ def compare(places=None, start=2023, boundary=None) -> dict:
         "finding": _finding(years, s), "years": years, "similar_places": similar, "weight_in_same_council": round(same, 2), "places_used": PLACES,
         "read_this": _notes(area, s, level, same),
         "how_good": {"mean_gap_where_nothing_special_is_known": tables.how_good()["main"]["tool"], "with_the_average_of_the_same_region_and_deprivation_tenth": tables.how_good()["main"]["region_tenth"], "with_a_straight_line_fit_that_names_no_places": tables.how_good()["main"]["fit"], "tested_on": "3,000 made-up neighbourhoods in 148 councils held back from every choice, start year 2023, years 2023 to 2025"},
-        "quarters": {"first": "2013 quarter 1", "area": np.round(area.rate, 3).tolist(), "comparison": np.round(np.concatenate([before, line]), 3).tolist(), "start_at": t},
+        "quarters": {"first": "2013 quarter 1", "area": np.round(area.rate, 3).tolist(), "comparison": np.round(np.maximum(np.concatenate([before, line]), 0), 3).tolist(), "start_at": t},
     }
 
 

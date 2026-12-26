@@ -20,7 +20,7 @@
   "even": 1.0,
   "region": 1.0,
   "deprivation": 0.5,
-  "council": 0.5
+  "council": 1.0
  },
  "main": {
   "start": 2023,
@@ -40,14 +40,14 @@
     "nine_in_ten": 0.84
    },
    "fit": {
-    "mean": 0.288,
-    "middle": 0.193,
-    "nine_in_ten": 0.636
+    "mean": 0.31,
+    "middle": 0.21,
+    "nine_in_ten": 0.671
    },
    "mix": {
-    "mean": 0.319,
-    "middle": 0.212,
-    "nine_in_ten": 0.691
+    "mean": 0.315,
+    "middle": 0.211,
+    "nine_in_ten": 0.688
    },
    "no_path": {
     "mean": 0.34,
@@ -65,79 +65,79 @@
     "nine_in_ten": 0.748
    },
    "tool": {
-    "mean": 0.288,
-    "middle": 0.194,
-    "nine_in_ten": 0.635
+    "mean": 0.299,
+    "middle": 0.203,
+    "nine_in_ten": 0.654
    }
   },
   "against": {
    "fit": {
-    "smaller_by": 0.0,
+    "smaller_by": 3.5,
     "range": [
-     -2.9,
-     3.2
+     0.7,
+     6.9
     ]
    },
    "mix": {
-    "smaller_by": 9.7,
+    "smaller_by": 5.1,
     "range": [
-     7.7,
-     11.3
+     3.2,
+     6.8
     ]
    },
    "no_path": {
-    "smaller_by": 15.3,
+    "smaller_by": 12.1,
     "range": [
-     13.0,
-     17.4
+     9.4,
+     14.5
     ]
    },
    "path_only": {
-    "smaller_by": 17.7,
+    "smaller_by": 14.6,
     "range": [
-     11.9,
-     23.3
+     8.4,
+     20.7
     ]
    },
    "region_tenth": {
-    "smaller_by": 16.5,
+    "smaller_by": 13.3,
     "range": [
-     13.2,
-     19.2
+     9.9,
+     16.3
     ]
    },
    "council": {
-    "smaller_by": 8.6,
+    "smaller_by": 5.1,
     "range": [
-     5.9,
-     10.8
+     2.3,
+     7.4
     ]
    },
    "england": {
-    "smaller_by": 24.2,
+    "smaller_by": 21.3,
     "range": [
-     20.2,
-     27.6
+     17.3,
+     25.0
     ]
    }
   },
   "by_year": {
    "2023": {
-    "mean": 0.188,
-    "middle": 0.141,
-    "nine_in_ten": 0.4,
+    "mean": 0.192,
+    "middle": 0.147,
+    "nine_in_ten": 0.409,
     "region_tenth_nine": 0.494
    },
    "2024": {
-    "mean": 0.313,
-    "middle": 0.219,
-    "nine_in_ten": 0.685,
+    "mean": 0.325,
+    "middle": 0.231,
+    "nine_in_ten": 0.703,
     "region_tenth_nine": 0.784
    },
    "2025": {
-    "mean": 0.365,
-    "middle": 0.249,
-    "nine_in_ten": 0.804,
+    "mean": 0.38,
+    "middle": 0.262,
+    "nine_in_ten": 0.836,
     "region_tenth_nine": 0.983
    }
   },
@@ -154,13 +154,13 @@
      "nine_in_ten": 1.081
     },
     "fit": {
-     "mean": 0.327,
-     "middle": 0.242,
-     "nine_in_ten": 0.715
+     "mean": 0.35,
+     "middle": 0.257,
+     "nine_in_ten": 0.77
     },
     "mix": {
-     "mean": 0.376,
-     "middle": 0.27,
+     "mean": 0.374,
+     "middle": 0.267,
      "nine_in_ten": 0.818
     },
     "no_path": {
@@ -179,16 +179,16 @@
      "nine_in_ten": 0.877
     },
     "tool": {
-     "mean": 0.337,
-     "middle": 0.248,
-     "nine_in_ten": 0.737
+     "mean": 0.346,
+     "middle": 0.253,
+     "nine_in_ten": 0.785
     },
     "neighbourhoods": 554,
     "against": {
-     "smaller_by": 17.4,
+     "smaller_by": 15.2,
      "range": [
-      12.9,
-      22.6
+      10.9,
+      20.0
      ]
     }
    },
@@ -204,14 +204,14 @@
      "nine_in_ten": 0.845
     },
     "fit": {
-     "mean": 0.297,
-     "middle": 0.193,
-     "nine_in_ten": 0.648
+     "mean": 0.321,
+     "middle": 0.211,
+     "nine_in_ten": 0.695
     },
     "mix": {
-     "mean": 0.329,
-     "middle": 0.215,
-     "nine_in_ten": 0.711
+     "mean": 0.324,
+     "middle": 0.213,
+     "nine_in_ten": 0.694
     },
     "no_path": {
      "mean": 0.35,
@@ -229,16 +229,16 @@
      "nine_in_ten": 0.767
     },
     "tool": {
-     "mean": 0.295,
-     "middle": 0.194,
-     "nine_in_ten": 0.651
+     "mean": 0.307,
+     "middle": 0.203,
+     "nine_in_ten": 0.665
     },
     "neighbourhoods": 1970,
     "against": {
-     "smaller_by": 16.9,
+     "smaller_by": 13.5,
      "range": [
-      12.3,
-      20.9
+      8.4,
+      17.8
      ]
     }
    },
@@ -254,14 +254,14 @@
      "nine_in_ten": 0.505
     },
     "fit": {
-     "mean": 0.207,
-     "middle": 0.152,
-     "nine_in_ten": 0.465
+     "mean": 0.221,
+     "middle": 0.169,
+     "nine_in_ten": 0.485
     },
     "mix": {
-     "mean": 0.21,
-     "middle": 0.158,
-     "nine_in_ten": 0.458
+     "mean": 0.212,
+     "middle": 0.161,
+     "nine_in_ten": 0.448
     },
     "no_path": {
      "mean": 0.224,
@@ -279,16 +279,16 @@
      "nine_in_ten": 0.504
     },
     "tool": {
-     "mean": 0.205,
-     "middle": 0.152,
-     "nine_in_ten": 0.457
+     "mean": 0.212,
+     "middle": 0.158,
+     "nine_in_ten": 0.465
     },
     "neighbourhoods": 476,
     "against": {
-     "smaller_by": 9.3,
+     "smaller_by": 6.2,
      "range": [
-      3.5,
-      14.9
+      0.3,
+      11.8
      ]
     }
    }
@@ -308,14 +308,14 @@
      "nine_in_ten": 0.513
     },
     "fit": {
-     "mean": 0.173,
-     "middle": 0.114,
-     "nine_in_ten": 0.382
+     "mean": 0.187,
+     "middle": 0.123,
+     "nine_in_ten": 0.41
     },
     "mix": {
-     "mean": 0.188,
-     "middle": 0.12,
-     "nine_in_ten": 0.414
+     "mean": 0.186,
+     "middle": 0.123,
+     "nine_in_ten": 0.406
     },
     "no_path": {
      "mean": 0.208,
@@ -333,38 +333,38 @@
      "nine_in_ten": 0.552
     },
     "tool": {
-     "mean": 0.172,
-     "middle": 0.113,
-     "nine_in_ten": 0.375
+     "mean": 0.177,
+     "middle": 0.117,
+     "nine_in_ten": 0.383
     }
    },
    "against": {
     "fit": {
-     "smaller_by": 0.6,
+     "smaller_by": 5.3,
      "range": [
-      -1.3,
-      3.0
+      2.8,
+      7.9
      ]
     },
     "no_path": {
-     "smaller_by": 17.3,
+     "smaller_by": 14.9,
      "range": [
-      14.5,
-      20.5
+      11.9,
+      17.8
      ]
     },
     "region_tenth": {
-     "smaller_by": 31.7,
+     "smaller_by": 29.8,
      "range": [
-      26.7,
-      37.0
+      24.3,
+      35.2
      ]
     },
     "council": {
-     "smaller_by": 0.6,
+     "smaller_by": -2.3,
      "range": [
-      -1.4,
-      2.6
+      -5.0,
+      -0.2
      ]
     }
    }
@@ -382,14 +382,14 @@
      "nine_in_ten": 0.623
     },
     "fit": {
-     "mean": 0.188,
-     "middle": 0.122,
-     "nine_in_ten": 0.428
+     "mean": 0.205,
+     "middle": 0.134,
+     "nine_in_ten": 0.458
     },
     "mix": {
-     "mean": 0.212,
-     "middle": 0.136,
-     "nine_in_ten": 0.471
+     "mean": 0.203,
+     "middle": 0.132,
+     "nine_in_ten": 0.456
     },
     "no_path": {
      "mean": 0.213,
@@ -407,38 +407,38 @@
      "nine_in_ten": 0.546
     },
     "tool": {
-     "mean": 0.183,
-     "middle": 0.124,
-     "nine_in_ten": 0.408
+     "mean": 0.188,
+     "middle": 0.126,
+     "nine_in_ten": 0.417
     }
    },
    "against": {
     "fit": {
-     "smaller_by": 2.7,
+     "smaller_by": 8.3,
      "range": [
-      0.3,
-      5.0
+      5.6,
+      10.4
      ]
     },
     "no_path": {
-     "smaller_by": 14.1,
+     "smaller_by": 11.7,
      "range": [
-      11.6,
-      16.2
+      9.3,
+      14.1
      ]
     },
     "region_tenth": {
-     "smaller_by": 26.5,
+     "smaller_by": 24.5,
      "range": [
-      19.6,
-      33.3
+      17.2,
+      32.0
      ]
     },
     "council": {
-     "smaller_by": 5.2,
+     "smaller_by": 2.6,
      "range": [
-      1.6,
-      7.3
+      -1.3,
+      5.3
      ]
     }
    }
@@ -456,14 +456,14 @@
      "nine_in_ten": 0.716
     },
     "fit": {
-     "mean": 0.205,
-     "middle": 0.137,
-     "nine_in_ten": 0.458
+     "mean": 0.221,
+     "middle": 0.15,
+     "nine_in_ten": 0.488
     },
     "mix": {
-     "mean": 0.231,
-     "middle": 0.15,
-     "nine_in_ten": 0.518
+     "mean": 0.22,
+     "middle": 0.146,
+     "nine_in_ten": 0.485
     },
     "no_path": {
      "mean": 0.228,
@@ -481,38 +481,38 @@
      "nine_in_ten": 0.622
     },
     "tool": {
-     "mean": 0.201,
-     "middle": 0.136,
-     "nine_in_ten": 0.441
+     "mean": 0.205,
+     "middle": 0.137,
+     "nine_in_ten": 0.453
     }
    },
    "against": {
     "fit": {
-     "smaller_by": 2.0,
+     "smaller_by": 7.2,
      "range": [
-      -1.0,
-      4.5
+      4.6,
+      10.2
      ]
     },
     "no_path": {
-     "smaller_by": 11.8,
+     "smaller_by": 10.1,
      "range": [
-      9.6,
-      14.3
+      8.0,
+      12.4
      ]
     },
     "region_tenth": {
-     "smaller_by": 26.6,
+     "smaller_by": 25.2,
      "range": [
-      19.4,
-      33.6
+      17.8,
+      32.5
      ]
     },
     "council": {
-     "smaller_by": 6.5,
+     "smaller_by": 4.7,
      "range": [
-      3.6,
-      9.2
+      1.5,
+      7.6
      ]
     }
    }
@@ -530,14 +530,14 @@
      "nine_in_ten": 1.61
     },
     "fit": {
-     "mean": 0.271,
-     "middle": 0.172,
-     "nine_in_ten": 0.629
+     "mean": 0.293,
+     "middle": 0.187,
+     "nine_in_ten": 0.672
     },
     "mix": {
-     "mean": 0.303,
-     "middle": 0.192,
-     "nine_in_ten": 0.691
+     "mean": 0.298,
+     "middle": 0.187,
+     "nine_in_ten": 0.689
     },
     "no_path": {
      "mean": 0.327,
@@ -555,38 +555,38 @@
      "nine_in_ten": 0.808
     },
     "tool": {
-     "mean": 0.269,
-     "middle": 0.17,
-     "nine_in_ten": 0.618
+     "mean": 0.276,
+     "middle": 0.176,
+     "nine_in_ten": 0.637
     }
    },
    "against": {
     "fit": {
-     "smaller_by": 0.7,
+     "smaller_by": 5.8,
      "range": [
-      -1.5,
-      3.3
+      3.3,
+      8.4
      ]
     },
     "no_path": {
-     "smaller_by": 17.7,
+     "smaller_by": 15.6,
      "range": [
-      15.3,
-      20.5
+      13.6,
+      18.1
      ]
     },
     "region_tenth": {
-     "smaller_by": 24.9,
+     "smaller_by": 22.9,
      "range": [
-      21.0,
-      29.0
+      19.0,
+      27.0
      ]
     },
     "council": {
-     "smaller_by": 35.0,
+     "smaller_by": 33.3,
      "range": [
-      31.8,
-      38.4
+      30.3,
+      36.5
      ]
     }
    }
@@ -604,14 +604,14 @@
      "nine_in_ten": 2.524
     },
     "fit": {
-     "mean": 0.366,
-     "middle": 0.227,
-     "nine_in_ten": 0.854
+     "mean": 0.398,
+     "middle": 0.247,
+     "nine_in_ten": 0.93
     },
     "mix": {
-     "mean": 0.401,
-     "middle": 0.252,
-     "nine_in_ten": 0.938
+     "mean": 0.4,
+     "middle": 0.255,
+     "nine_in_ten": 0.901
     },
     "no_path": {
      "mean": 0.449,
@@ -629,38 +629,38 @@
      "nine_in_ten": 1.132
     },
     "tool": {
-     "mean": 0.363,
-     "middle": 0.225,
-     "nine_in_ten": 0.823
+     "mean": 0.375,
+     "middle": 0.232,
+     "nine_in_ten": 0.853
     }
    },
    "against": {
     "fit": {
-     "smaller_by": 0.8,
+     "smaller_by": 5.8,
      "range": [
-      -2.0,
-      4.3
+      2.4,
+      9.4
      ]
     },
     "no_path": {
-     "smaller_by": 19.2,
+     "smaller_by": 16.5,
      "range": [
-      16.7,
-      21.7
+      13.9,
+      18.8
      ]
     },
     "region_tenth": {
-     "smaller_by": 25.2,
+     "smaller_by": 22.7,
      "range": [
-      20.1,
-      30.4
+      17.6,
+      27.6
      ]
     },
     "council": {
-     "smaller_by": 41.2,
+     "smaller_by": 39.2,
      "range": [
-      36.6,
-      45.5
+      34.5,
+      43.7
      ]
     }
    }
@@ -678,14 +678,14 @@
      "nine_in_ten": 2.259
     },
     "fit": {
-     "mean": 0.392,
-     "middle": 0.279,
-     "nine_in_ten": 0.862
+     "mean": 0.428,
+     "middle": 0.306,
+     "nine_in_ten": 0.928
     },
     "mix": {
-     "mean": 0.433,
-     "middle": 0.296,
-     "nine_in_ten": 0.942
+     "mean": 0.429,
+     "middle": 0.294,
+     "nine_in_ten": 0.929
     },
     "no_path": {
      "mean": 0.469,
@@ -703,38 +703,38 @@
      "nine_in_ten": 1.146
     },
     "tool": {
-     "mean": 0.387,
-     "middle": 0.273,
-     "nine_in_ten": 0.848
+     "mean": 0.404,
+     "middle": 0.286,
+     "nine_in_ten": 0.878
     }
    },
    "against": {
     "fit": {
-     "smaller_by": 1.3,
+     "smaller_by": 5.6,
      "range": [
-      -1.1,
-      4.0
+      2.9,
+      8.4
      ]
     },
     "no_path": {
-     "smaller_by": 17.5,
+     "smaller_by": 13.9,
      "range": [
-      13.5,
-      20.7
+      9.4,
+      17.4
      ]
     },
     "region_tenth": {
-     "smaller_by": 27.0,
+     "smaller_by": 23.8,
      "range": [
-      21.9,
-      31.9
+      18.6,
+      28.7
      ]
     },
     "council": {
-     "smaller_by": 39.2,
+     "smaller_by": 36.6,
      "range": [
-      35.5,
-      43.2
+      32.7,
+      40.7
      ]
     }
    }
@@ -752,14 +752,14 @@
      "nine_in_ten": 0.944
     },
     "fit": {
-     "mean": 0.27,
-     "middle": 0.195,
-     "nine_in_ten": 0.572
+     "mean": 0.289,
+     "middle": 0.211,
+     "nine_in_ten": 0.608
     },
     "mix": {
-     "mean": 0.298,
-     "middle": 0.209,
-     "nine_in_ten": 0.636
+     "mean": 0.297,
+     "middle": 0.21,
+     "nine_in_ten": 0.632
     },
     "no_path": {
      "mean": 0.332,
@@ -777,38 +777,38 @@
      "nine_in_ten": 0.795
     },
     "tool": {
-     "mean": 0.271,
-     "middle": 0.195,
-     "nine_in_ten": 0.582
+     "mean": 0.279,
+     "middle": 0.2,
+     "nine_in_ten": 0.605
     }
    },
    "against": {
     "fit": {
-     "smaller_by": -0.4,
+     "smaller_by": 3.5,
      "range": [
-      -2.4,
-      2.1
+      1.4,
+      5.6
      ]
     },
     "no_path": {
-     "smaller_by": 18.4,
+     "smaller_by": 16.0,
      "range": [
-      16.0,
-      21.5
+      13.6,
+      18.7
      ]
     },
     "region_tenth": {
-     "smaller_by": 27.3,
+     "smaller_by": 25.2,
      "range": [
-      24.0,
-      31.0
+      21.7,
+      28.7
      ]
     },
     "council": {
-     "smaller_by": 14.8,
+     "smaller_by": 12.3,
      "range": [
-      11.8,
-      18.0
+      8.8,
+      15.4
      ]
     }
    }
@@ -826,14 +826,14 @@
      "nine_in_ten": 0.792
     },
     "fit": {
-     "mean": 0.264,
-     "middle": 0.177,
-     "nine_in_ten": 0.571
+     "mean": 0.282,
+     "middle": 0.192,
+     "nine_in_ten": 0.604
     },
     "mix": {
-     "mean": 0.3,
-     "middle": 0.206,
-     "nine_in_ten": 0.652
+     "mean": 0.303,
+     "middle": 0.213,
+     "nine_in_ten": 0.65
     },
     "no_path": {
      "mean": 0.334,
@@ -851,38 +851,38 @@
      "nine_in_ten": 0.87
     },
     "tool": {
-     "mean": 0.264,
-     "middle": 0.183,
-     "nine_in_ten": 0.567
+     "mean": 0.273,
+     "middle": 0.188,
+     "nine_in_ten": 0.58
     }
    },
    "against": {
     "fit": {
-     "smaller_by": 0.0,
+     "smaller_by": 3.2,
      "range": [
-      -3.0,
-      3.3
+      0.3,
+      6.5
      ]
     },
     "no_path": {
-     "smaller_by": 21.0,
+     "smaller_by": 18.3,
      "range": [
-      18.7,
-      23.4
+      16.1,
+      20.7
      ]
     },
     "region_tenth": {
-     "smaller_by": 35.6,
+     "smaller_by": 33.4,
      "range": [
-      31.1,
-      40.1
+      28.6,
+      38.0
      ]
     },
     "council": {
-     "smaller_by": 12.0,
+     "smaller_by": 9.0,
      "range": [
-      9.4,
-      14.7
+      6.5,
+      11.7
      ]
     }
    }
@@ -900,14 +900,14 @@
      "nine_in_ten": 0.84
     },
     "fit": {
-     "mean": 0.288,
-     "middle": 0.193,
-     "nine_in_ten": 0.636
+     "mean": 0.31,
+     "middle": 0.21,
+     "nine_in_ten": 0.671
     },
     "mix": {
-     "mean": 0.319,
-     "middle": 0.212,
-     "nine_in_ten": 0.691
+     "mean": 0.315,
+     "middle": 0.211,
+     "nine_in_ten": 0.688
     },
     "no_path": {
      "mean": 0.34,
@@ -925,38 +925,38 @@
      "nine_in_ten": 0.748
     },
     "tool": {
-     "mean": 0.288,
-     "middle": 0.194,
-     "nine_in_ten": 0.635
+     "mean": 0.299,
+     "middle": 0.203,
+     "nine_in_ten": 0.654
     }
    },
    "against": {
     "fit": {
-     "smaller_by": 0.0,
+     "smaller_by": 3.5,
      "range": [
-      -3.1,
-      3.1
+      0.6,
+      6.9
      ]
     },
     "no_path": {
-     "smaller_by": 15.3,
+     "smaller_by": 12.1,
      "range": [
-      12.9,
-      17.4
+      9.7,
+      14.4
      ]
     },
     "region_tenth": {
-     "smaller_by": 16.5,
+     "smaller_by": 13.3,
      "range": [
-      13.0,
-      19.2
+      9.7,
+      16.3
      ]
     },
     "council": {
-     "smaller_by": 8.6,
+     "smaller_by": 5.1,
      "range": [
-      6.0,
-      10.7
+      2.4,
+      7.3
      ]
     }
    }
@@ -974,14 +974,14 @@
      "nine_in_ten": 0.904
     },
     "fit": {
-     "mean": 0.289,
-     "middle": 0.198,
-     "nine_in_ten": 0.634
+     "mean": 0.311,
+     "middle": 0.214,
+     "nine_in_ten": 0.674
     },
     "mix": {
-     "mean": 0.32,
-     "middle": 0.214,
-     "nine_in_ten": 0.699
+     "mean": 0.313,
+     "middle": 0.211,
+     "nine_in_ten": 0.685
     },
     "no_path": {
      "mean": 0.338,
@@ -999,38 +999,38 @@
      "nine_in_ten": 0.788
     },
     "tool": {
-     "mean": 0.289,
-     "middle": 0.197,
-     "nine_in_ten": 0.638
+     "mean": 0.299,
+     "middle": 0.206,
+     "nine_in_ten": 0.658
     }
    },
    "against": {
     "fit": {
-     "smaller_by": 0.0,
+     "smaller_by": 3.9,
      "range": [
-      -2.9,
-      2.5
+      0.9,
+      6.8
      ]
     },
     "no_path": {
-     "smaller_by": 14.5,
+     "smaller_by": 11.5,
      "range": [
-      11.0,
-      17.2
+      7.6,
+      14.7
      ]
     },
     "region_tenth": {
-     "smaller_by": 18.8,
+     "smaller_by": 16.0,
      "range": [
-      12.8,
-      24.0
+      9.5,
+      21.7
      ]
     },
     "council": {
-     "smaller_by": 9.7,
+     "smaller_by": 6.6,
      "range": [
-      6.4,
-      12.4
+      2.9,
+      9.6
      ]
     }
    }
@@ -1048,14 +1048,14 @@
      "nine_in_ten": 0.697
     },
     "fit": {
-     "mean": 0.225,
-     "middle": 0.162,
-     "nine_in_ten": 0.49
+     "mean": 0.242,
+     "middle": 0.176,
+     "nine_in_ten": 0.523
     },
     "mix": {
-     "mean": 0.258,
-     "middle": 0.18,
-     "nine_in_ten": 0.565
+     "mean": 0.255,
+     "middle": 0.182,
+     "nine_in_ten": 0.553
     },
     "no_path": {
      "mean": 0.269,
@@ -1073,38 +1073,38 @@
      "nine_in_ten": 0.607
     },
     "tool": {
-     "mean": 0.231,
-     "middle": 0.168,
-     "nine_in_ten": 0.499
+     "mean": 0.238,
+     "middle": 0.173,
+     "nine_in_ten": 0.517
     }
    },
    "against": {
     "fit": {
-     "smaller_by": -2.7,
+     "smaller_by": 1.7,
      "range": [
-      -3.9,
-      -0.8
+      0.3,
+      3.1
      ]
     },
     "no_path": {
-     "smaller_by": 14.1,
+     "smaller_by": 11.5,
      "range": [
-      11.8,
-      16.6
+      9.3,
+      13.7
      ]
     },
     "region_tenth": {
-     "smaller_by": 16.9,
+     "smaller_by": 14.4,
      "range": [
-      12.9,
-      20.7
+      10.1,
+      18.1
      ]
     },
     "council": {
-     "smaller_by": 8.7,
+     "smaller_by": 5.9,
      "range": [
-      6.5,
-      11.2
+      3.5,
+      8.3
      ]
     }
    }
@@ -1122,14 +1122,14 @@
      "nine_in_ten": 0.495
     },
     "fit": {
-     "mean": 0.173,
-     "middle": 0.128,
-     "nine_in_ten": 0.373
+     "mean": 0.183,
+     "middle": 0.138,
+     "nine_in_ten": 0.396
     },
     "mix": {
-     "mean": 0.204,
-     "middle": 0.149,
-     "nine_in_ten": 0.444
+     "mean": 0.203,
+     "middle": 0.147,
+     "nine_in_ten": 0.442
     },
     "no_path": {
      "mean": 0.216,
@@ -1147,38 +1147,38 @@
      "nine_in_ten": 0.467
     },
     "tool": {
-     "mean": 0.179,
-     "middle": 0.134,
-     "nine_in_ten": 0.387
+     "mean": 0.184,
+     "middle": 0.137,
+     "nine_in_ten": 0.393
     }
    },
    "against": {
     "fit": {
-     "smaller_by": -3.5,
+     "smaller_by": -0.5,
      "range": [
-      -4.8,
-      -1.9
+      -1.8,
+      0.6
      ]
     },
     "no_path": {
-     "smaller_by": 17.1,
+     "smaller_by": 14.8,
      "range": [
-      14.3,
-      19.7
+      12.0,
+      17.3
      ]
     },
     "region_tenth": {
-     "smaller_by": 16.7,
+     "smaller_by": 14.4,
      "range": [
-      13.1,
-      20.3
+      10.8,
+      17.8
      ]
     },
     "council": {
-     "smaller_by": 12.7,
+     "smaller_by": 10.2,
      "range": [
-      9.4,
-      15.9
+      6.8,
+      13.7
      ]
     }
    }
@@ -1186,20 +1186,20 @@
  },
  "limit": {
   "main": {
-   "under": 0.881,
-   "range": [
-    0.859,
-    0.899
-   ],
-   "middle_limit": 0.49
-  },
-  "all_starts": {
    "under": 0.883,
    "range": [
     0.864,
-    0.9
+    0.901
    ],
-   "middle_limit": 0.64
+   "middle_limit": 0.5
+  },
+  "all_starts": {
+   "under": 0.882,
+   "range": [
+    0.863,
+    0.899
+   ],
+   "middle_limit": 0.65
   },
   "main_region_tenth": {
    "under": 0.874,
@@ -1211,80 +1211,80 @@
   },
   "by_kind": {
    "London": {
-    "under": 0.878,
+    "under": 0.88,
     "range": [
-     0.844,
-     0.907
+     0.843,
+     0.914
     ],
-    "middle_limit": 0.62
+    "middle_limit": 0.64
    },
    "other towns and cities": {
-    "under": 0.876,
+    "under": 0.878,
     "range": [
-     0.848,
+     0.852,
      0.902
     ],
-    "middle_limit": 0.49
+    "middle_limit": 0.5
    },
    "rural places": {
-    "under": 0.903,
+    "under": 0.909,
     "range": [
-     0.881,
-     0.924
+     0.888,
+     0.93
     ],
-    "middle_limit": 0.4
+    "middle_limit": 0.41
    }
   },
   "by_level": {
    "low": {
-    "under": 0.91,
+    "under": 0.913,
     "range": [
-     0.894,
-     0.926
+     0.895,
+     0.928
     ],
-    "middle_limit": 0.37
+    "middle_limit": 0.38
    },
    "middle": {
-    "under": 0.882,
+    "under": 0.885,
     "range": [
-     0.865,
-     0.9
+     0.867,
+     0.903
     ],
-    "middle_limit": 0.46
+    "middle_limit": 0.48
    },
    "high": {
-    "under": 0.85,
+    "under": 0.853,
     "range": [
-     0.809,
-     0.893
+     0.818,
+     0.891
     ],
-    "middle_limit": 0.74
+    "middle_limit": 0.77
    }
   },
   "by_size": {
    "small": {
-    "under": 0.869,
+    "under": 0.873,
     "range": [
-     0.844,
-     0.891
+     0.848,
+     0.896
     ],
-    "middle_limit": 0.6
+    "middle_limit": 0.62
    },
    "middle": {
-    "under": 0.896,
+    "under": 0.895,
     "range": [
-     0.873,
-     0.916
+     0.875,
+     0.912
     ],
-    "middle_limit": 0.47
+    "middle_limit": 0.48
    },
    "large": {
-    "under": 0.878,
+    "under": 0.882,
     "range": [
-     0.851,
-     0.902
+     0.857,
+     0.904
     ],
-    "middle_limit": 0.37
+    "middle_limit": 0.38
    }
   },
   "thirds": {
@@ -1300,108 +1300,108 @@
   "by_start_and_year": {
    "2015": {
     "2015": {
-     "under": 0.892,
+     "under": 0.899,
      "range": [
-      0.874,
-      0.91
+      0.882,
+      0.916
      ],
-     "middle_limit": 0.22
+     "middle_limit": 0.23
     },
     "2016": {
-     "under": 0.876,
+     "under": 0.871,
      "range": [
-      0.854,
-      0.899
+      0.846,
+      0.895
      ],
      "middle_limit": 0.29
     },
     "2017": {
-     "under": 0.881,
+     "under": 0.882,
      "range": [
-      0.851,
+      0.855,
       0.909
      ],
      "middle_limit": 0.36
     },
     "2018": {
-     "under": 0.886,
+     "under": 0.893,
      "range": [
-      0.862,
-      0.911
+      0.87,
+      0.916
      ],
-     "middle_limit": 0.45
+     "middle_limit": 0.46
     },
     "2019": {
-     "under": 0.9,
+     "under": 0.896,
      "range": [
-      0.879,
-      0.92
-     ],
-     "middle_limit": 0.53
-    },
-    "2020": {
-     "under": 0.897,
-     "range": [
-      0.877,
+      0.876,
       0.915
      ],
-     "middle_limit": 0.9
+     "middle_limit": 0.57
+    },
+    "2020": {
+     "under": 0.893,
+     "range": [
+      0.871,
+      0.912
+     ],
+     "middle_limit": 0.91
     },
     "2021": {
-     "under": 0.881,
+     "under": 0.88,
      "range": [
-      0.858,
-      0.904
+      0.856,
+      0.903
      ],
-     "middle_limit": 0.96
+     "middle_limit": 1.01
     },
     "2022": {
-     "under": 0.872,
+     "under": 0.873,
      "range": [
-      0.846,
-      0.899
+      0.847,
+      0.901
      ],
-     "middle_limit": 0.76
+     "middle_limit": 0.78
     },
     "2023": {
-     "under": 0.869,
+     "under": 0.871,
      "range": [
-      0.841,
-      0.895
+      0.844,
+      0.896
      ],
-     "middle_limit": 0.69
+     "middle_limit": 0.73
     },
     "2024": {
-     "under": 0.874,
+     "under": 0.87,
      "range": [
-      0.849,
-      0.899
+      0.844,
+      0.897
      ],
      "middle_limit": 0.79
     },
     "2025": {
      "under": 0.867,
      "range": [
-      0.835,
-      0.899
+      0.834,
+      0.901
      ],
-     "middle_limit": 0.83
+     "middle_limit": 0.86
     },
     "2026": {
-     "under": 0.873,
+     "under": 0.867,
      "range": [
-      0.836,
-      0.902
+      0.831,
+      0.896
      ],
      "middle_limit": 0.85
     }
    },
    "2016": {
     "2016": {
-     "under": 0.891,
+     "under": 0.894,
      "range": [
-      0.874,
-      0.908
+      0.877,
+      0.911
      ],
      "middle_limit": 0.23
     },
@@ -1411,285 +1411,219 @@
       0.88,
       0.924
      ],
-     "middle_limit": 0.33
+     "middle_limit": 0.34
     },
     "2018": {
-     "under": 0.897,
+     "under": 0.898,
      "range": [
-      0.872,
+      0.873,
       0.92
      ],
-     "middle_limit": 0.42
+     "middle_limit": 0.44
     },
     "2019": {
-     "under": 0.893,
+     "under": 0.892,
      "range": [
-      0.874,
-      0.913
+      0.871,
+      0.912
      ],
-     "middle_limit": 0.53
+     "middle_limit": 0.55
     },
     "2020": {
-     "under": 0.896,
+     "under": 0.889,
      "range": [
-      0.878,
-      0.914
+      0.87,
+      0.908
      ],
-     "middle_limit": 0.86
+     "middle_limit": 0.89
     },
     "2021": {
-     "under": 0.881,
+     "under": 0.879,
      "range": [
-      0.857,
-      0.905
-     ],
-     "middle_limit": 0.96
-    },
-    "2022": {
-     "under": 0.878,
-     "range": [
-      0.852,
+      0.855,
       0.904
      ],
-     "middle_limit": 0.76
+     "middle_limit": 0.97
+    },
+    "2022": {
+     "under": 0.873,
+     "range": [
+      0.847,
+      0.9
+     ],
+     "middle_limit": 0.77
     },
     "2023": {
-     "under": 0.869,
+     "under": 0.873,
      "range": [
-      0.844,
-      0.895
+      0.845,
+      0.899
      ],
      "middle_limit": 0.74
     },
     "2024": {
-     "under": 0.873,
+     "under": 0.871,
      "range": [
-      0.843,
-      0.901
+      0.84,
+      0.9
      ],
-     "middle_limit": 0.82
+     "middle_limit": 0.8
     },
     "2025": {
-     "under": 0.873,
-     "range": [
-      0.838,
-      0.906
-     ],
-     "middle_limit": 0.85
-    },
-    "2026": {
-     "under": 0.874,
+     "under": 0.871,
      "range": [
       0.837,
-      0.905
+      0.903
      ],
-     "middle_limit": 0.87
+     "middle_limit": 0.89
+    },
+    "2026": {
+     "under": 0.875,
+     "range": [
+      0.839,
+      0.906
+     ],
+     "middle_limit": 0.89
     }
    },
    "2017": {
     "2017": {
-     "under": 0.902,
+     "under": 0.906,
      "range": [
-      0.876,
-      0.925
+      0.884,
+      0.928
      ],
      "middle_limit": 0.26
     },
     "2018": {
-     "under": 0.913,
+     "under": 0.917,
      "range": [
-      0.892,
-      0.932
-     ],
-     "middle_limit": 0.4
-    },
-    "2019": {
-     "under": 0.912,
-     "range": [
-      0.895,
-      0.928
-     ],
-     "middle_limit": 0.5
-    },
-    "2020": {
-     "under": 0.895,
-     "range": [
-      0.877,
-      0.914
-     ],
-     "middle_limit": 0.84
-    },
-    "2021": {
-     "under": 0.873,
-     "range": [
-      0.848,
-      0.899
-     ],
-     "middle_limit": 0.94
-    },
-    "2022": {
-     "under": 0.873,
-     "range": [
-      0.846,
-      0.899
-     ],
-     "middle_limit": 0.75
-    },
-    "2023": {
-     "under": 0.872,
-     "range": [
-      0.843,
-      0.899
-     ],
-     "middle_limit": 0.71
-    },
-    "2024": {
-     "under": 0.872,
-     "range": [
-      0.841,
-      0.899
-     ],
-     "middle_limit": 0.83
-    },
-    "2025": {
-     "under": 0.875,
-     "range": [
-      0.841,
-      0.906
-     ],
-     "middle_limit": 0.86
-    },
-    "2026": {
-     "under": 0.877,
-     "range": [
-      0.842,
-      0.906
-     ],
-     "middle_limit": 0.86
-    }
-   },
-   "2018": {
-    "2018": {
-     "under": 0.903,
-     "range": [
-      0.883,
-      0.92
-     ],
-     "middle_limit": 0.28
-    },
-    "2019": {
-     "under": 0.902,
-     "range": [
-      0.886,
-      0.916
+      0.896,
+      0.936
      ],
      "middle_limit": 0.42
     },
-    "2020": {
-     "under": 0.887,
+    "2019": {
+     "under": 0.907,
      "range": [
-      0.867,
-      0.907
+      0.89,
+      0.923
      ],
-     "middle_limit": 0.79
+     "middle_limit": 0.51
+    },
+    "2020": {
+     "under": 0.893,
+     "range": [
+      0.874,
+      0.911
+     ],
+     "middle_limit": 0.87
     },
     "2021": {
-     "under": 0.873,
+     "under": 0.872,
      "range": [
-      0.85,
-      0.898
+      0.847,
+      0.897
      ],
-     "middle_limit": 0.89
+     "middle_limit": 0.97
     },
     "2022": {
-     "under": 0.877,
+     "under": 0.875,
      "range": [
       0.848,
-      0.905
-     ],
-     "middle_limit": 0.75
-    },
-    "2023": {
-     "under": 0.868,
-     "range": [
-      0.84,
-      0.895
-     ],
-     "middle_limit": 0.68
-    },
-    "2024": {
-     "under": 0.873,
-     "range": [
-      0.841,
       0.902
      ],
      "middle_limit": 0.79
     },
+    "2023": {
+     "under": 0.869,
+     "range": [
+      0.841,
+      0.896
+     ],
+     "middle_limit": 0.74
+    },
+    "2024": {
+     "under": 0.875,
+     "range": [
+      0.843,
+      0.902
+     ],
+     "middle_limit": 0.84
+    },
     "2025": {
      "under": 0.875,
      "range": [
-      0.841,
-      0.905
+      0.842,
+      0.906
      ],
-     "middle_limit": 0.85
+     "middle_limit": 0.89
     },
     "2026": {
      "under": 0.878,
      "range": [
-      0.838,
-      0.909
+      0.843,
+      0.907
      ],
-     "middle_limit": 0.85
+     "middle_limit": 0.88
     }
    },
-   "2019": {
-    "2019": {
-     "under": 0.893,
+   "2018": {
+    "2018": {
+     "under": 0.902,
      "range": [
-      0.878,
-      0.908
+      0.882,
+      0.918
      ],
      "middle_limit": 0.29
     },
-    "2020": {
-     "under": 0.885,
+    "2019": {
+     "under": 0.904,
      "range": [
-      0.866,
-      0.905
+      0.887,
+      0.918
      ],
-     "middle_limit": 0.73
+     "middle_limit": 0.42
+    },
+    "2020": {
+     "under": 0.886,
+     "range": [
+      0.864,
+      0.906
+     ],
+     "middle_limit": 0.8
     },
     "2021": {
-     "under": 0.871,
-     "range": [
-      0.846,
-      0.896
-     ],
-     "middle_limit": 0.87
-    },
-    "2022": {
-     "under": 0.874,
-     "range": [
-      0.848,
-      0.901
-     ],
-     "middle_limit": 0.71
-    },
-    "2023": {
      "under": 0.874,
      "range": [
       0.848,
       0.899
      ],
-     "middle_limit": 0.7
+     "middle_limit": 0.9
+    },
+    "2022": {
+     "under": 0.872,
+     "range": [
+      0.842,
+      0.9
+     ],
+     "middle_limit": 0.75
+    },
+    "2023": {
+     "under": 0.859,
+     "range": [
+      0.832,
+      0.887
+     ],
+     "middle_limit": 0.69
     },
     "2024": {
-     "under": 0.866,
+     "under": 0.868,
      "range": [
       0.836,
-      0.895
+      0.896
      ],
-     "middle_limit": 0.81
+     "middle_limit": 0.78
     },
     "2025": {
      "under": 0.872,
@@ -1697,157 +1631,223 @@
       0.838,
       0.904
      ],
-     "middle_limit": 0.85
+     "middle_limit": 0.84
     },
     "2026": {
-     "under": 0.879,
+     "under": 0.875,
      "range": [
-      0.844,
-      0.91
+      0.835,
+      0.907
      ],
-     "middle_limit": 0.88
+     "middle_limit": 0.84
+    }
+   },
+   "2019": {
+    "2019": {
+     "under": 0.891,
+     "range": [
+      0.874,
+      0.907
+     ],
+     "middle_limit": 0.3
+    },
+    "2020": {
+     "under": 0.884,
+     "range": [
+      0.862,
+      0.906
+     ],
+     "middle_limit": 0.76
+    },
+    "2021": {
+     "under": 0.865,
+     "range": [
+      0.837,
+      0.893
+     ],
+     "middle_limit": 0.89
+    },
+    "2022": {
+     "under": 0.872,
+     "range": [
+      0.842,
+      0.902
+     ],
+     "middle_limit": 0.72
+    },
+    "2023": {
+     "under": 0.866,
+     "range": [
+      0.838,
+      0.894
+     ],
+     "middle_limit": 0.7
+    },
+    "2024": {
+     "under": 0.864,
+     "range": [
+      0.831,
+      0.894
+     ],
+     "middle_limit": 0.79
+    },
+    "2025": {
+     "under": 0.869,
+     "range": [
+      0.834,
+      0.903
+     ],
+     "middle_limit": 0.87
+    },
+    "2026": {
+     "under": 0.875,
+     "range": [
+      0.838,
+      0.908
+     ],
+     "middle_limit": 0.86
     }
    },
    "2020": {
     "2020": {
-     "under": 0.89,
+     "under": 0.891,
      "range": [
       0.874,
-      0.908
+      0.909
      ],
-     "middle_limit": 0.63
+     "middle_limit": 0.67
     },
     "2021": {
-     "under": 0.866,
-     "range": [
-      0.841,
-      0.892
-     ],
-     "middle_limit": 0.82
-    },
-    "2022": {
-     "under": 0.878,
-     "range": [
-      0.856,
-      0.901
-     ],
-     "middle_limit": 0.64
-    },
-    "2023": {
-     "under": 0.875,
-     "range": [
-      0.85,
-      0.899
-     ],
-     "middle_limit": 0.64
-    },
-    "2024": {
-     "under": 0.871,
-     "range": [
-      0.844,
-      0.897
-     ],
-     "middle_limit": 0.75
-    },
-    "2025": {
-     "under": 0.874,
-     "range": [
-      0.838,
-      0.906
-     ],
-     "middle_limit": 0.86
-    },
-    "2026": {
-     "under": 0.876,
+     "under": 0.864,
      "range": [
       0.837,
-      0.908
+      0.89
      ],
-     "middle_limit": 0.82
+     "middle_limit": 0.81
+    },
+    "2022": {
+     "under": 0.872,
+     "range": [
+      0.848,
+      0.895
+     ],
+     "middle_limit": 0.65
+    },
+    "2023": {
+     "under": 0.874,
+     "range": [
+      0.849,
+      0.898
+     ],
+     "middle_limit": 0.66
+    },
+    "2024": {
+     "under": 0.867,
+     "range": [
+      0.839,
+      0.894
+     ],
+     "middle_limit": 0.79
+    },
+    "2025": {
+     "under": 0.869,
+     "range": [
+      0.833,
+      0.902
+     ],
+     "middle_limit": 0.87
+    },
+    "2026": {
+     "under": 0.872,
+     "range": [
+      0.833,
+      0.905
+     ],
+     "middle_limit": 0.84
     }
    },
    "2021": {
     "2021": {
-     "under": 0.888,
+     "under": 0.887,
      "range": [
       0.869,
-      0.905
+      0.904
      ],
-     "middle_limit": 0.43
+     "middle_limit": 0.44
     },
     "2022": {
-     "under": 0.897,
+     "under": 0.892,
      "range": [
-      0.879,
-      0.915
-     ],
-     "middle_limit": 0.52
-    },
-    "2023": {
-     "under": 0.886,
-     "range": [
-      0.863,
-      0.907
-     ],
-     "middle_limit": 0.54
-    },
-    "2024": {
-     "under": 0.891,
-     "range": [
-      0.863,
-      0.914
-     ],
-     "middle_limit": 0.67
-    },
-    "2025": {
-     "under": 0.881,
-     "range": [
-      0.85,
-      0.907
-     ],
-     "middle_limit": 0.73
-    },
-    "2026": {
-     "under": 0.882,
-     "range": [
-      0.849,
+      0.872,
       0.91
      ],
-     "middle_limit": 0.74
+     "middle_limit": 0.53
+    },
+    "2023": {
+     "under": 0.893,
+     "range": [
+      0.872,
+      0.912
+     ],
+     "middle_limit": 0.56
+    },
+    "2024": {
+     "under": 0.888,
+     "range": [
+      0.86,
+      0.912
+     ],
+     "middle_limit": 0.69
+    },
+    "2025": {
+     "under": 0.883,
+     "range": [
+      0.852,
+      0.908
+     ],
+     "middle_limit": 0.75
+    },
+    "2026": {
+     "under": 0.884,
+     "range": [
+      0.849,
+      0.911
+     ],
+     "middle_limit": 0.77
     }
    },
    "2022": {
     "2022": {
-     "under": 0.884,
+     "under": 0.887,
      "range": [
-      0.869,
-      0.899
+      0.872,
+      0.902
      ],
-     "middle_limit": 0.35
+     "middle_limit": 0.36
     },
     "2023": {
-     "under": 0.881,
+     "under": 0.885,
      "range": [
-      0.858,
-      0.901
+      0.866,
+      0.904
      ],
-     "middle_limit": 0.45
+     "middle_limit": 0.49
     },
     "2024": {
-     "under": 0.889,
+     "under": 0.886,
      "range": [
-      0.863,
-      0.91
+      0.86,
+      0.908
      ],
-     "middle_limit": 0.62
+     "middle_limit": 0.61
     },
     "2025": {
      "under": 0.884,
      "range": [
-      0.854,
-      0.908
+      0.852,
+      0.909
      ],
-     "middle_limit": 0.64
+     "middle_limit": 0.67
     },
     "2026": {
      "under": 0.881,
@@ -1855,201 +1855,201 @@
       0.847,
       0.907
      ],
-     "middle_limit": 0.7
+     "middle_limit": 0.72
     }
    },
    "2023": {
     "2023": {
-     "under": 0.891,
+     "under": 0.892,
      "range": [
       0.873,
       0.908
      ],
-     "middle_limit": 0.33
+     "middle_limit": 0.35
     },
     "2024": {
-     "under": 0.876,
+     "under": 0.88,
      "range": [
-      0.853,
-      0.899
+      0.858,
+      0.902
      ],
-     "middle_limit": 0.53
+     "middle_limit": 0.54
     },
     "2025": {
-     "under": 0.875,
+     "under": 0.878,
      "range": [
-      0.846,
-      0.899
+      0.852,
+      0.902
      ],
-     "middle_limit": 0.62
+     "middle_limit": 0.65
     },
     "2026": {
-     "under": 0.89,
+     "under": 0.888,
      "range": [
-      0.86,
-      0.914
+      0.861,
+      0.912
      ],
-     "middle_limit": 0.67
+     "middle_limit": 0.71
     }
    },
    "2024": {
     "2024": {
-     "under": 0.899,
+     "under": 0.896,
      "range": [
-      0.874,
-      0.921
+      0.871,
+      0.919
      ],
-     "middle_limit": 0.4
+     "middle_limit": 0.42
     },
     "2025": {
-     "under": 0.888,
+     "under": 0.892,
      "range": [
-      0.864,
-      0.91
+      0.868,
+      0.913
      ],
-     "middle_limit": 0.55
+     "middle_limit": 0.56
     },
     "2026": {
-     "under": 0.891,
+     "under": 0.892,
      "range": [
-      0.863,
-      0.916
+      0.866,
+      0.915
      ],
-     "middle_limit": 0.6
+     "middle_limit": 0.63
     }
    },
    "2025": {
     "2025": {
-     "under": 0.89,
+     "under": 0.894,
      "range": [
-      0.873,
-      0.907
+      0.878,
+      0.91
      ],
-     "middle_limit": 0.35
+     "middle_limit": 0.37
     },
     "2026": {
-     "under": 0.904,
+     "under": 0.902,
      "range": [
-      0.886,
-      0.922
+      0.885,
+      0.918
      ],
-     "middle_limit": 0.5
+     "middle_limit": 0.52
     }
    },
    "2026": {
     "2026": {
-     "under": 0.892,
+     "under": 0.89,
      "range": [
-      0.873,
-      0.909
+      0.868,
+      0.91
      ],
      "middle_limit": 0.34
     }
    }
   },
-  "crossed_once_in_three_years": 0.238,
-  "crossed_last_two_years_same_side": 0.069
+  "crossed_once_in_three_years": 0.235,
+  "crossed_last_two_years_same_side": 0.067
  },
  "example_limits": {
   "2": {
    "2015": {
-    "2015": 0.23,
-    "2016": 0.31,
-    "2017": 0.4,
-    "2018": 0.46,
-    "2019": 0.55,
-    "2020": 0.97,
-    "2021": 1.0,
+    "2015": 0.24,
+    "2016": 0.33,
+    "2017": 0.41,
+    "2018": 0.48,
+    "2019": 0.58,
+    "2020": 0.99,
+    "2021": 1.02,
     "2022": 0.75,
-    "2023": 0.69,
-    "2024": 0.91,
-    "2025": 0.96,
-    "2026": 0.99
+    "2023": 0.75,
+    "2024": 0.92,
+    "2025": 1.01,
+    "2026": 1.03
    },
    "2016": {
-    "2016": 0.24,
-    "2017": 0.39,
-    "2018": 0.54,
-    "2019": 0.62,
-    "2020": 1.14,
-    "2021": 1.09,
-    "2022": 0.96,
-    "2023": 0.91,
-    "2024": 1.2,
-    "2025": 1.25,
-    "2026": 1.25
+    "2016": 0.26,
+    "2017": 0.42,
+    "2018": 0.61,
+    "2019": 0.67,
+    "2020": 1.17,
+    "2021": 1.21,
+    "2022": 1.04,
+    "2023": 0.97,
+    "2024": 1.24,
+    "2025": 1.41,
+    "2026": 1.37
    },
    "2017": {
     "2017": 0.29,
-    "2018": 0.52,
-    "2019": 0.57,
-    "2020": 0.96,
-    "2021": 1.08,
-    "2022": 0.87,
-    "2023": 0.89,
-    "2024": 1.15,
-    "2025": 1.21,
-    "2026": 1.27
+    "2018": 0.55,
+    "2019": 0.56,
+    "2020": 1.02,
+    "2021": 1.16,
+    "2022": 0.93,
+    "2023": 0.94,
+    "2024": 1.21,
+    "2025": 1.3,
+    "2026": 1.38
    },
    "2018": {
-    "2018": 0.33,
-    "2019": 0.52,
-    "2020": 0.98,
-    "2021": 1.09,
-    "2022": 0.89,
-    "2023": 0.88,
-    "2024": 1.13,
-    "2025": 1.19,
-    "2026": 1.27
+    "2018": 0.34,
+    "2019": 0.51,
+    "2020": 1.0,
+    "2021": 1.13,
+    "2022": 0.94,
+    "2023": 0.89,
+    "2024": 1.18,
+    "2025": 1.24,
+    "2026": 1.24
    },
    "2019": {
     "2019": 0.31,
-    "2020": 0.78,
-    "2021": 0.93,
-    "2022": 0.8,
+    "2020": 0.82,
+    "2021": 0.98,
+    "2022": 0.78,
     "2023": 0.78,
-    "2024": 0.94,
-    "2025": 1.0,
-    "2026": 1.03
+    "2024": 0.97,
+    "2025": 0.97,
+    "2026": 1.1
    },
    "2020": {
-    "2020": 0.6,
-    "2021": 0.74,
-    "2022": 0.62,
-    "2023": 0.61,
-    "2024": 0.7,
-    "2025": 0.75,
-    "2026": 0.8
+    "2020": 0.62,
+    "2021": 0.75,
+    "2022": 0.63,
+    "2023": 0.63,
+    "2024": 0.74,
+    "2025": 0.9,
+    "2026": 0.9
    },
    "2021": {
     "2021": 0.3,
-    "2022": 0.33,
-    "2023": 0.34,
-    "2024": 0.44,
-    "2025": 0.47,
-    "2026": 0.46
+    "2022": 0.34,
+    "2023": 0.36,
+    "2024": 0.46,
+    "2025": 0.49,
+    "2026": 0.49
    },
    "2022": {
     "2022": 0.21,
-    "2023": 0.29,
-    "2024": 0.38,
-    "2025": 0.4,
-    "2026": 0.44
+    "2023": 0.31,
+    "2024": 0.4,
+    "2025": 0.41,
+    "2026": 0.45
    },
    "2023": {
-    "2023": 0.26,
-    "2024": 0.4,
-    "2025": 0.45,
-    "2026": 0.47
+    "2023": 0.27,
+    "2024": 0.41,
+    "2025": 0.46,
+    "2026": 0.5
    },
    "2024": {
     "2024": 0.33,
-    "2025": 0.44,
-    "2026": 0.46
+    "2025": 0.43,
+    "2026": 0.48
    },
    "2025": {
-    "2025": 0.27,
-    "2026": 0.36
+    "2025": 0.28,
+    "2026": 0.37
    },
    "2026": {
     "2026": 0.27
@@ -2057,210 +2057,210 @@
   },
   "4": {
    "2015": {
-    "2015": 0.33,
+    "2015": 0.35,
     "2016": 0.44,
-    "2017": 0.49,
-    "2018": 0.78,
-    "2019": 0.94,
-    "2020": 1.28,
-    "2021": 1.4,
-    "2022": 1.17,
-    "2023": 1.11,
-    "2024": 1.43,
-    "2025": 1.55,
-    "2026": 1.54
+    "2017": 0.53,
+    "2018": 0.84,
+    "2019": 0.96,
+    "2020": 1.36,
+    "2021": 1.49,
+    "2022": 1.27,
+    "2023": 1.19,
+    "2024": 1.49,
+    "2025": 1.61,
+    "2026": 1.59
    },
    "2016": {
-    "2016": 0.33,
-    "2017": 0.49,
-    "2018": 0.76,
-    "2019": 0.86,
-    "2020": 1.42,
-    "2021": 1.6,
+    "2016": 0.36,
+    "2017": 0.51,
+    "2018": 0.79,
+    "2019": 0.9,
+    "2020": 1.46,
+    "2021": 1.71,
     "2022": 1.26,
-    "2023": 1.22,
-    "2024": 1.64,
-    "2025": 1.77,
-    "2026": 1.78
+    "2023": 1.3,
+    "2024": 1.7,
+    "2025": 1.81,
+    "2026": 1.88
    },
    "2017": {
-    "2017": 0.37,
-    "2018": 0.67,
-    "2019": 0.77,
-    "2020": 1.31,
-    "2021": 1.57,
-    "2022": 1.23,
-    "2023": 1.22,
-    "2024": 1.68,
-    "2025": 1.89,
-    "2026": 1.69
+    "2017": 0.39,
+    "2018": 0.69,
+    "2019": 0.83,
+    "2020": 1.35,
+    "2021": 1.66,
+    "2022": 1.28,
+    "2023": 1.29,
+    "2024": 1.75,
+    "2025": 1.88,
+    "2026": 1.85
    },
    "2018": {
-    "2018": 0.49,
+    "2018": 0.47,
     "2019": 0.71,
-    "2020": 1.27,
-    "2021": 1.5,
-    "2022": 1.28,
-    "2023": 1.18,
-    "2024": 1.75,
-    "2025": 1.81,
-    "2026": 1.73
+    "2020": 1.37,
+    "2021": 1.6,
+    "2022": 1.29,
+    "2023": 1.24,
+    "2024": 1.76,
+    "2025": 1.82,
+    "2026": 1.81
    },
    "2019": {
     "2019": 0.46,
-    "2020": 1.22,
-    "2021": 1.45,
-    "2022": 1.14,
-    "2023": 1.21,
-    "2024": 1.71,
-    "2025": 1.74,
-    "2026": 1.71
+    "2020": 1.25,
+    "2021": 1.55,
+    "2022": 1.21,
+    "2023": 1.24,
+    "2024": 1.68,
+    "2025": 1.82,
+    "2026": 1.72
    },
    "2020": {
-    "2020": 0.86,
-    "2021": 1.06,
-    "2022": 0.93,
-    "2023": 0.92,
-    "2024": 1.15,
-    "2025": 1.26,
-    "2026": 1.27
+    "2020": 0.83,
+    "2021": 1.08,
+    "2022": 0.97,
+    "2023": 0.97,
+    "2024": 1.22,
+    "2025": 1.24,
+    "2026": 1.29
    },
    "2021": {
-    "2021": 0.37,
+    "2021": 0.36,
     "2022": 0.45,
-    "2023": 0.48,
-    "2024": 0.55,
-    "2025": 0.56,
-    "2026": 0.58
+    "2023": 0.51,
+    "2024": 0.54,
+    "2025": 0.64,
+    "2026": 0.63
    },
    "2022": {
-    "2022": 0.29,
-    "2023": 0.37,
-    "2024": 0.49,
+    "2022": 0.3,
+    "2023": 0.39,
+    "2024": 0.48,
     "2025": 0.55,
-    "2026": 0.53
+    "2026": 0.56
    },
    "2023": {
-    "2023": 0.36,
-    "2024": 0.57,
-    "2025": 0.73,
-    "2026": 0.74
+    "2023": 0.37,
+    "2024": 0.6,
+    "2025": 0.74,
+    "2026": 0.75
    },
    "2024": {
-    "2024": 0.42,
-    "2025": 0.6,
-    "2026": 0.67
+    "2024": 0.44,
+    "2025": 0.65,
+    "2026": 0.71
    },
    "2025": {
-    "2025": 0.36,
-    "2026": 0.59
+    "2025": 0.39,
+    "2026": 0.6
    },
    "2026": {
-    "2026": 0.34
+    "2026": 0.35
    }
   },
   "8": {
    "2015": {
     "2015": 0.41,
-    "2016": 0.53,
-    "2017": 0.66,
-    "2018": 0.97,
+    "2016": 0.59,
+    "2017": 0.67,
+    "2018": 0.98,
     "2019": 1.17,
-    "2020": 1.57,
-    "2021": 1.88,
-    "2022": 1.44,
-    "2023": 1.35,
-    "2024": 1.97,
-    "2025": 1.88,
-    "2026": 1.9
+    "2020": 1.61,
+    "2021": 1.97,
+    "2022": 1.4,
+    "2023": 1.45,
+    "2024": 2.13,
+    "2025": 1.99,
+    "2026": 2.02
    },
    "2016": {
-    "2016": 0.38,
-    "2017": 0.61,
+    "2016": 0.42,
+    "2017": 0.64,
     "2018": 0.93,
-    "2019": 1.06,
-    "2020": 1.6,
-    "2021": 1.91,
-    "2022": 1.51,
+    "2019": 1.08,
+    "2020": 1.58,
+    "2021": 1.94,
+    "2022": 1.47,
     "2023": 1.4,
-    "2024": 2.12,
-    "2025": 2.06,
-    "2026": 2.0
+    "2024": 2.13,
+    "2025": 2.21,
+    "2026": 2.11
    },
    "2017": {
-    "2017": 0.43,
-    "2018": 0.72,
-    "2019": 0.89,
-    "2020": 1.53,
-    "2021": 1.84,
-    "2022": 1.44,
+    "2017": 0.44,
+    "2018": 0.75,
+    "2019": 0.94,
+    "2020": 1.48,
+    "2021": 1.92,
+    "2022": 1.46,
     "2023": 1.52,
-    "2024": 2.15,
-    "2025": 2.03,
-    "2026": 1.98
+    "2024": 2.12,
+    "2025": 2.23,
+    "2026": 2.16
    },
    "2018": {
     "2018": 0.61,
-    "2019": 0.81,
-    "2020": 1.41,
-    "2021": 1.83,
-    "2022": 1.47,
-    "2023": 1.55,
+    "2019": 0.8,
+    "2020": 1.45,
+    "2021": 1.92,
+    "2022": 1.44,
+    "2023": 1.53,
     "2024": 2.3,
-    "2025": 2.05,
-    "2026": 1.94
+    "2025": 2.21,
+    "2026": 2.09
    },
    "2019": {
-    "2019": 0.5,
-    "2020": 1.3,
-    "2021": 1.74,
-    "2022": 1.36,
-    "2023": 1.43,
-    "2024": 1.98,
-    "2025": 1.97,
-    "2026": 1.9
+    "2019": 0.52,
+    "2020": 1.36,
+    "2021": 1.78,
+    "2022": 1.34,
+    "2023": 1.45,
+    "2024": 1.97,
+    "2025": 2.0,
+    "2026": 2.1
    },
    "2020": {
-    "2020": 0.99,
-    "2021": 1.35,
+    "2020": 1.01,
+    "2021": 1.49,
     "2022": 1.27,
-    "2023": 1.19,
-    "2024": 1.65,
-    "2025": 1.82,
-    "2026": 1.76
+    "2023": 1.27,
+    "2024": 1.78,
+    "2025": 1.89,
+    "2026": 1.81
    },
    "2021": {
-    "2021": 0.51,
+    "2021": 0.54,
     "2022": 0.73,
     "2023": 0.79,
     "2024": 1.09,
-    "2025": 1.09,
-    "2026": 1.19
+    "2025": 1.14,
+    "2026": 1.21
    },
    "2022": {
-    "2022": 0.46,
-    "2023": 0.62,
-    "2024": 0.94,
+    "2022": 0.47,
+    "2023": 0.66,
+    "2024": 0.96,
     "2025": 1.06,
-    "2026": 1.04
+    "2026": 1.11
    },
    "2023": {
-    "2023": 0.52,
-    "2024": 1.04,
-    "2025": 1.23,
-    "2026": 1.16
+    "2023": 0.54,
+    "2024": 1.05,
+    "2025": 1.22,
+    "2026": 1.23
    },
    "2024": {
-    "2024": 0.7,
-    "2025": 0.96,
-    "2026": 0.99
+    "2024": 0.72,
+    "2025": 1.05,
+    "2026": 1.02
    },
    "2025": {
-    "2025": 0.58,
-    "2026": 0.81
+    "2025": 0.62,
+    "2026": 0.87
    },
    "2026": {
-    "2026": 0.5
+    "2026": 0.51
    }
   }
  },
@@ -2279,14 +2279,14 @@
     "nine_in_ten": 1.519
    },
    "fit": {
-    "mean": 0.448,
-    "middle": 0.326,
-    "nine_in_ten": 0.962
+    "mean": 0.461,
+    "middle": 0.336,
+    "nine_in_ten": 0.983
    },
    "mix": {
-    "mean": 0.514,
-    "middle": 0.371,
-    "nine_in_ten": 1.112
+    "mean": 0.506,
+    "middle": 0.37,
+    "nine_in_ten": 1.111
    },
    "no_path": {
     "mean": 0.567,
@@ -2304,92 +2304,92 @@
     "nine_in_ten": 1.312
    },
    "tool": {
-    "mean": 0.451,
-    "middle": 0.327,
-    "nine_in_ten": 1.026
+    "mean": 0.457,
+    "middle": 0.338,
+    "nine_in_ten": 1.014
    }
   },
   "against": {
    "fit": {
-    "smaller_by": -0.7,
+    "smaller_by": 0.9,
     "range": [
-     -5.4,
-     3.9
+     -3.3,
+     5.3
     ]
    },
    "mix": {
-    "smaller_by": 12.3,
+    "smaller_by": 9.7,
     "range": [
-     7.0,
-     16.7
+     4.5,
+     14.4
     ]
    },
    "no_path": {
-    "smaller_by": 20.5,
+    "smaller_by": 19.4,
     "range": [
-     12.0,
-     27.7
+     11.0,
+     26.9
     ]
    },
    "path_only": {
-    "smaller_by": 21.7,
+    "smaller_by": 20.7,
     "range": [
-     14.2,
-     28.7
+     13.1,
+     27.6
     ]
    },
    "region_tenth": {
-    "smaller_by": 21.2,
+    "smaller_by": 20.1,
     "range": [
-     13.3,
-     27.8
+     12.4,
+     26.9
     ]
    },
    "council": {
-    "smaller_by": 9.4,
+    "smaller_by": 8.2,
     "range": [
-     0.0,
-     17.8
+     -0.9,
+     16.4
     ]
    },
    "england": {
-    "smaller_by": 30.4,
+    "smaller_by": 29.5,
     "range": [
-     22.4,
-     37.8
+     21.3,
+     37.2
     ]
    }
   },
   "limit": {
-   "under": 0.826,
+   "under": 0.835,
    "range": [
-    0.785,
-    0.865
+    0.794,
+    0.874
    ],
-   "middle_limit": 0.76
+   "middle_limit": 0.8
   },
-  "mean_gap": -0.102,
+  "mean_gap": -0.106,
   "level": 6.8
  },
  "with_listed_places": {
-  "mean": 0.291,
-  "middle": 0.197,
-  "nine_in_ten": 0.641
+  "mean": 0.301,
+  "middle": 0.203,
+  "nine_in_ten": 0.662
  },
  "years_since": {
   "1": {
-   "start_2023": 0.36,
-   "highest": 0.86,
-   "lowest": 0.29
+   "start_2023": 0.37,
+   "highest": 0.83,
+   "lowest": 0.3
   },
   "2": {
-   "start_2023": 0.57,
-   "highest": 1.22,
-   "lowest": 0.37
+   "start_2023": 0.6,
+   "highest": 1.25,
+   "lowest": 0.39
   },
   "3": {
-   "start_2023": 0.73,
-   "highest": 1.45,
+   "start_2023": 0.74,
+   "highest": 1.55,
    "lowest": 0.48
   }
  },
@@ -2398,28 +2398,28 @@
   "without": 40,
   "limit_quarters": {
    "1": [
-    0.26,
-    0.31,
+    0.28,
+    0.32,
     0.38
    ],
    "2": [
     0.41,
-    0.47,
-    0.65
+    0.49,
+    0.67
    ],
    "3": [
-    0.46,
+    0.47,
     0.57,
-    0.78
+    0.88
    ]
   },
   "third_year_people": [
-   22.03,
-   29.4,
-   43.1
+   22.52,
+   30.43,
+   46.26
   ],
   "third_year_share_of_claimants": [
-   0.16,
+   0.17,
    0.19,
    0.23
   ],
@@ -2429,6 +2429,33 @@
   "february_2020": 2.96,
   "highest_in_the_pandemic": 6.44,
   "highest_month": "2021-02"
+ },
+ "spread_of_the_third_year_limit": {
+  "places_2023_tenths": [
+   0.41,
+   1.05
+  ],
+  "places_2023_ends": [
+   0.32,
+   1.35
+  ],
+  "starts": [
+   0.48,
+   1.55
+  ],
+  "starts_without_2018_to_2020": [
+   0.48,
+   0.83
+  ]
+ },
+ "below_nought": {
+  "main": 1,
+  "all_starts": 10,
+  "of": 36000
+ },
+ "made_up_that_share_ground": {
+  "middle": 2.0,
+  "most": 13
  },
  "areas_in_two_neighbourhoods": 38
 }
